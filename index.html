@@ -39,11 +39,10 @@ button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 @keyframes pop{50%{transform:scale(1.18)}}
 #cnt small{font-size:clamp(14px,2.4dvh,20px);color:var(--mute)}
 #hint{font-size:12px;color:var(--mute);height:15px;margin-top:2px}
-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 12px 12px;font-size:12px}
-footer button{padding:8px 12px}
-#sheet,#end,#pan,#sts,#qib{position:fixed;inset:0;background:#050b0dcc;display:none;align-items:flex-end;justify-content:center;z-index:5}
+footer{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 12px 10px}
+#sheet,#end,#pan,#sts,#qib,#qur{position:fixed;inset:0;background:#050b0dcc;display:none;align-items:flex-end;justify-content:center;z-index:5}
 #end{align-items:center;text-align:center}
-#sheet.on,#end.on,#pan.on,#sts.on,#qib.on{display:flex}
+#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on{display:flex}
 .card{width:100%;max-width:520px;max-height:85dvh;overflow:auto;background:#12242a;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 #end .card{border-radius:22px;max-width:340px;margin:0 20px;padding:28px 22px}
 .card h2{margin:0 0 12px;font-size:17px}.card h3{margin:18px 0 8px;font-size:14px;color:var(--mute);font-weight:600}
@@ -52,8 +51,8 @@ footer button{padding:8px 12px}
 .opt small{display:block;color:var(--mute);margin-top:2px}
 .chip.on{background:var(--ember);border-color:var(--ember)}
 #dt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 16px 6px;font-size:12px;color:var(--mute);line-height:1.35}
-#dt>div{min-width:0}#dt1{color:var(--ink);font-weight:600;font-size:13px}#dt2{overflow-wrap:anywhere}
-#dtn{padding:6px 12px;font-size:12px;text-align:center;white-space:nowrap;flex-shrink:0}
+#dt>div{min-width:0}#dt1{color:var(--ink);font-weight:600;font-size:12px}#dt2{overflow-wrap:anywhere}
+#dtn{padding:5px 10px;font-size:11.5px;text-align:center;white-space:nowrap;flex-shrink:0}
 #dtn b{display:block;color:var(--g)}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:12px;text-align:center}
@@ -61,9 +60,13 @@ th,td{padding:7px 2px}th{color:var(--mute);font-weight:600;position:sticky;top:0
 td:first-child,th:first-child{text-align:left;padding-left:6px}
 tr.today td{background:#ffffff1c;color:var(--g);font-weight:600}
 #pnote{font-size:11px;color:var(--mute);margin:10px 0 0}
-#tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 12px 6px}#tools button{padding:6px 10px;font-size:12px}
+#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:0 12px 6px}#tools button,footer button{padding:6px 2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.onb{border-color:var(--g)!important;color:var(--g)}
 #stb{display:flex;gap:8px}.tile{flex:1;background:#ffffff14;border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;color:var(--mute)}.tile b{display:block;font-size:24px;color:var(--g)}
 #sbars{display:flex;gap:6px;height:130px;margin-top:16px}.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--mute)}.bar i{width:100%;background:var(--g);border-radius:6px 6px 0 0;min-height:2px;margin:2px 0}.bar em{font-style:normal}
+#mini{display:none;align-items:center;gap:8px;margin:0 12px 6px;padding:4px 6px 4px 12px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff14;font-size:12px}#mini span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mini button{padding:5px 12px;font-size:12px}
+select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:10px;margin:6px 0}select option{color:#000}
+#qlist{max-height:34dvh;overflow:auto;margin-top:8px}.qi{display:flex!important;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px;margin-bottom:5px}.qi.on{border-color:var(--g);color:var(--g)}.qa{font-family:Amiri,serif;font-size:18px}
+#qnow{text-align:center;font-weight:600;margin:6px 0}#qseek{width:100%;accent-color:var(--g)}
 </style>
 </head>
 <body>
@@ -72,15 +75,13 @@ tr.today td{background:#ffffff1c;color:var(--g);font-weight:600}
  <header><button id="menu">Choisir un dhikr</button><span id="step"></span></header>
  <div id="seg"></div>
  <div id="dt"><div><div id="dt1"></div><div id="dt2"></div></div><button id="dtn" aria-label="Horaires de prière">Prières</button></div>
- <div id="tools"><button id="tst">Statistiques</button><button id="tqb">Qibla</button><button id="tal">Alertes : non</button><button id="twl">Écran : allumé</button></div>
+ <div id="tools"><button id="tst">Stats</button><button id="tqb">Qibla</button><button id="tal">Alertes</button><button id="twl">Écran</button><button id="tqr">Coran</button></div>
+ <div id="mini"><button id="mpp">Lecture</button><span id="mtxt"></span><button id="mopen">Coran</button></div>
  <div id="stage" role="button" tabindex="0" aria-label="Toucher pour compter">
   <div id="txt"><div id="ar" lang="ar"></div><p id="tr"></p><p id="fr"></p>
    <div id="cnt"><b id="c">0</b><small id="n"></small></div><div id="hint">Touchez l’écran pour compter</div></div>
  </div>
- <footer>
-  <button id="undo">Retirer 1</button><button id="reset">Recommencer</button>
-  <button id="snd" aria-pressed="true">Son : oui</button><button id="amb" aria-pressed="true">Récitation : oui</button><button id="vib" aria-pressed="true">Vibration : oui</button>
- </footer>
+ <footer><button id="undo">Retirer 1</button><button id="reset">Recommencer</button><button id="snd">Son</button><button id="vib">Vibration</button></footer>
 </div>
 <div id="sheet"><div class="card">
  <h2>Choisir un dhikr</h2>
@@ -88,7 +89,6 @@ tr.today td{background:#ffffff1c;color:var(--g);font-weight:600}
  <h3>Un seul dhikr, avec un objectif</h3>
  <div class="row" id="targets"></div>
  <div id="singles" style="margin-top:12px"></div>
- <h3>Récitation de fond (internet requis)</h3><div class="row" id="recs"></div>
  <button id="close" style="margin-top:8px;width:100%">Fermer</button>
 </div></div>
 
@@ -106,38 +106,17 @@ tr.today td{background:#ffffff1c;color:var(--g);font-weight:600}
  <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
  <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
 </div></div>
-<div id="pan"><div class="card">
- <h2>Horaires de prière</h2>
- <div class="row" style="align-items:center;justify-content:space-between"><span id="ploc"></span><span class="row"><button id="pgeo" class="chip">Ma position</button><button id="pdak" class="chip">Dakar</button></span></div>
- <div class="row" style="align-items:center;justify-content:space-between;margin:12px 0 6px"><button id="pprev" class="chip" aria-label="Mois précédent">‹</button><b id="pmon"></b><button id="pnext" class="chip" aria-label="Mois suivant">›</button></div>
- <div class="tw"><table id="ptab"></table></div>
- <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
- <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
-</div></div>
-<div id="pan"><div class="card">
- <h2>Horaires de prière</h2>
- <div class="row" style="align-items:center;justify-content:space-between"><span id="ploc"></span><span class="row"><button id="pgeo" class="chip">Ma position</button><button id="pdak" class="chip">Dakar</button></span></div>
- <div class="row" style="align-items:center;justify-content:space-between;margin:12px 0 6px"><button id="pprev" class="chip" aria-label="Mois précédent">‹</button><b id="pmon"></b><button id="pnext" class="chip" aria-label="Mois suivant">›</button></div>
- <div class="tw"><table id="ptab"></table></div>
- <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
- <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
-</div></div>
 <div id="sts"><div class="card"><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
 <div id="qib"><div class="card" style="text-align:center"><h2>Direction de la Qibla</h2>
 <svg viewBox="-100 -100 200 200" width="230" height="230" style="max-width:70vw"><circle r="94" fill="#0b161a" stroke="#ffffff40" stroke-width="2"/><g id="qn"><text y="-78" text-anchor="middle" fill="#fff" font-size="14" font-family="Montserrat,sans-serif">N</text></g><g id="qa"><path d="M0 -70 L12 10 L0 2 L-12 10Z" fill="var(--g)"/><text y="-74" text-anchor="middle" font-size="18">🕋</text></g></svg>
-<p id="qtxt" style="color:var(--mute);font-size:13px"></p><div class="row" style="justify-content:center"><button id="qon" class="chip">Activer la boussole</button><button id="qclose" class="chip">Fermer</button></div></div></div>
-<div id="pan"><div class="card">
- <h2>Horaires de prière</h2>
- <div class="row" style="align-items:center;justify-content:space-between"><span id="ploc"></span><span class="row"><button id="pgeo" class="chip">Ma position</button><button id="pdak" class="chip">Dakar</button></span></div>
- <div class="row" style="align-items:center;justify-content:space-between;margin:12px 0 6px"><button id="pprev" class="chip" aria-label="Mois précédent">‹</button><b id="pmon"></b><button id="pnext" class="chip" aria-label="Mois suivant">›</button></div>
- <div class="tw"><table id="ptab"></table></div>
- <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
- <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
-</div></div>
-<div id="sts"><div class="card"><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
-<div id="qib"><div class="card" style="text-align:center"><h2>Direction de la Qibla</h2>
-<svg viewBox="-100 -100 200 200" width="230" height="230" style="max-width:70vw"><circle r="94" fill="#0b161a" stroke="#ffffff40" stroke-width="2"/><g id="qn"><text y="-78" text-anchor="middle" fill="#fff" font-size="14" font-family="Montserrat,sans-serif">N</text></g><g id="qa"><path d="M0 -70 L12 10 L0 2 L-12 10Z" fill="var(--g)"/><text y="-74" text-anchor="middle" font-size="18">🕋</text></g></svg>
-<p id="qtxt" style="color:var(--mute);font-size:13px"></p><div class="row" style="justify-content:center"><button id="qon" class="chip">Activer la boussole</button><button id="qclose" class="chip">Fermer</button></div></div></div>
+<p id="qtxt" style="color:var(--mute);font-size:13px"></p><div class="row" style="justify-content:center"><button id="qon" class="chip">Activer la boussole</button><button id="qgeo" class="chip">Ma position</button><button id="qclose" class="chip">Fermer</button></div></div></div>
+<div id="qur"><div class="card"><h2>Coran</h2>
+<select id="qrec" aria-label="Récitant"></select><div id="qnow">Choisis une sourate</div>
+<input type="range" id="qseek" min="0" max="100" value="0" step="0.1" aria-label="Position"><div class="row" style="justify-content:space-between;font-size:12px;color:var(--mute)"><span id="qt1">0:00</span><span id="qt2">0:00</span></div>
+<div class="row" style="justify-content:center;margin:8px 0"><button id="qprev">Précédent</button><button id="qpp">Lecture</button><button id="qnext">Suivant</button></div>
+<input id="qfind" placeholder="Rechercher une sourate" aria-label="Rechercher"><div id="qlist"></div>
+<p id="pnote">Lecture en ligne (internet requis). Elle continue quand tu quittes l’app ou verrouilles l’écran.</p>
+<button id="qclose2" style="margin-top:8px;width:100%">Fermer</button></div></div>
 <script>
 const D={
 ast:["أَسْتَغْفِرُ ٱللَّٰهَ","Astaghfirullah","Je demande pardon à Allah"],
@@ -163,6 +142,10 @@ const PR=[
 {name:"Dhikr du jour",desc:"15 invocations, 3 fois chacune",s:DAY.map(k=>[k,3])},
 {name:"Istighfar",desc:"Astaghfirullah, 100 fois",s:[["ast",100]]}
 ];
+
+
+
+
 
 
 
@@ -209,14 +192,14 @@ function draw(now){
  ctx.shadowColor=th.g;ctx.shadowBlur=18;ctx.strokeStyle=th.g;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(R[0],R[1],ro,0,7);ctx.globalAlpha=.55;ctx.stroke();
  ctx.globalAlpha=1;ctx.lineWidth=4;ctx.lineCap="round";ctx.beginPath();ctx.arc(R[0],R[1],ro+7*sc,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(cur/n,1));ctx.stroke();ctx.shadowBlur=0;
  ctx.fillStyle="#ffffffcc";ctx.font=`600 ${11*sc}px Montserrat,sans-serif`;ctx.textAlign="left";
- ctx.fillText(S.steps.length>1?`TASBIH ${S.i+1}/${S.steps.length}`:"TASBIH",R[0]+ro+18*sc,R[1]-4*sc);
- ctx.fillStyle=th.g;ctx.font=`600 ${16*sc}px Montserrat,sans-serif`;ctx.fillText(th.n,R[0]+ro+18*sc,R[1]+16*sc);
+ ctx.fillText(S.steps.length>1?`TASBIH ${S.i+1}/${S.steps.length}`:"TASBIH",R[0]+ro+10*sc,R[1]+ro*.75);
+ ctx.fillStyle=th.g;ctx.font=`600 ${16*sc}px Montserrat,sans-serif`;ctx.fillText(th.n,R[0]+ro+10*sc,R[1]+ro*.75+18*sc);
  // sparks
  for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.05;s.l-=.025;if(s.l>0){ctx.globalAlpha=s.l;ctx.fillStyle=th.g;ctx.beginPath();ctx.arc(s.x,s.y,2.2*sc*s.l+.6,0,7);ctx.fill()}}
  ctx.globalAlpha=1;sparks=sparks.filter(s=>s.l>0);
  // plate + sins pile
- const cx=sw/2,py=sh*.9,pw=sw*.3,rr=7*sc,vis=Math.ceil(28*(1-Math.min(cur/n,1)));
- let k=0;for(let row=0;row<7;row++)for(let j=0;j<7-row;j++){if(k++>=vis)continue;bead(cx+(j-(6-row)/2)*rr*2.05,py-rr-row*rr*1.75,rr,["#3b3b3f","#0a0a0c"])}
+ const cx=sw/2,py=sh*.9,pw=sw*.3,rr=7*sc,vis=Math.ceil(21*(1-Math.min(cur/n,1)));
+ let k=0;for(let row=0;row<6;row++)for(let j=0;j<6-row;j++){if(k++>=vis)continue;bead(cx+(j-(5-row)/2)*rr*2.05,py-rr-row*rr*1.75,rr,["#3b3b3f","#0a0a0c"])}
  const pg=ctx.createLinearGradient(0,py,0,py+22*sc);pg.addColorStop(0,"#f2d48a");pg.addColorStop(1,"#7a5a22");
  ctx.fillStyle=pg;ctx.beginPath();ctx.moveTo(cx-pw,py);ctx.quadraticCurveTo(cx,py+30*sc,cx+pw,py);ctx.quadraticCurveTo(cx,py+10*sc,cx-pw,py);ctx.fill();
  ctx.fillStyle="#fff9";ctx.font=`600 ${9*sc}px Montserrat,sans-serif`;ctx.textAlign="center";ctx.fillText("PÉCHÉS",cx,py+17*sc);
@@ -249,15 +232,32 @@ function makePad(){pad=1;[[146.83,.035],[220,.03],[293.66,.018]].forEach(([f,v])
 const HJ=[293.66,311.13,369.99,392,440,466.16,523.25,587.33];
 function amb(){if(!S.amb||!AC||document.hidden)return;const t=AC.currentTime,f=HJ[Math.floor(Math.random()*HJ.length)];pluck(f,t,.06,AM,2.6);if(Math.random()<.4)pluck(HJ[Math.floor(Math.random()*HJ.length)],t+.35,.04,AM,2.2);ambT=setTimeout(amb,3500+Math.random()*4500)}
 function synthOn(){if(!getAC())return;if(!pad)makePad();AM.gain.setTargetAtTime(S.amb?1:0,AC.currentTime,.8);clearTimeout(ambT);if(S.amb)amb()}
-const QA=new Audio();QA.preload="auto";QA.volume=.4;let qi=0,started=0;
-const QR=[{n:"Al-‘Ankabout 29:56 · Yâ ‘ibâdî alladhîna âmanû",v:["029056"]},{n:"Ayat al-Kursi 2:255",v:["002255"]},{n:"Ach-Charh 94:5-6",v:["094005","094006"]}];
-const qsrc=()=>"https://everyayah.com/data/Alafasy_128kbps/"+QR[S.qr||0].v[qi]+".mp3";
-function fallback(){if(S.fb)return;S.fb=true;$("hint").textContent="Récitation indisponible, ambiance douce";synthOn()}
-function qPlay(){if(!S.amb||document.hidden||S.fb)return;QA.src=qsrc();const p=QA.play();if(p)p.catch(()=>{})}
-QA.onended=()=>{qi++;if(qi>=QR[S.qr||0].v.length){qi=0;setTimeout(qPlay,4000)}else qPlay()};
-QA.onerror=()=>{if(S.amb)fallback()};
-function ambOn(){clearTimeout(ambT);QA.pause();if(AC&&AM)AM.gain.setTargetAtTime(0,AC.currentTime,.3);if(!S.amb)return;if(S.fb){synthOn();return}qi=0;qPlay()}
-document.addEventListener("visibilitychange",()=>{if(document.hidden){QA.pause();if(AC)AC.suspend()}else{if(AC)AC.resume();if(started){ambOn();wl()}}});
+const SN="Al-Fatiha,Al-Baqara,Al-Imran,An-Nisa,Al-Maida,Al-Anam,Al-Araf,Al-Anfal,At-Tawba,Yunus,Hud,Yusuf,Ar-Rad,Ibrahim,Al-Hijr,An-Nahl,Al-Isra,Al-Kahf,Maryam,Ta-Ha,Al-Anbiya,Al-Hajj,Al-Muminun,An-Nur,Al-Furqan,Ash-Shuara,An-Naml,Al-Qasas,Al-Ankabut,Ar-Rum,Luqman,As-Sajda,Al-Ahzab,Saba,Fatir,Ya-Sin,As-Saffat,Sad,Az-Zumar,Ghafir,Fussilat,Ash-Shura,Az-Zukhruf,Ad-Dukhan,Al-Jathiya,Al-Ahqaf,Muhammad,Al-Fath,Al-Hujurat,Qaf,Adh-Dhariyat,At-Tur,An-Najm,Al-Qamar,Ar-Rahman,Al-Waqia,Al-Hadid,Al-Mujadila,Al-Hashr,Al-Mumtahana,As-Saff,Al-Jumua,Al-Munafiqun,At-Taghabun,At-Talaq,At-Tahrim,Al-Mulk,Al-Qalam,Al-Haqqa,Al-Maarij,Nuh,Al-Jinn,Al-Muzzammil,Al-Muddaththir,Al-Qiyama,Al-Insan,Al-Mursalat,An-Naba,An-Naziat,Abasa,At-Takwir,Al-Infitar,Al-Mutaffifin,Al-Inshiqaq,Al-Buruj,At-Tariq,Al-Ala,Al-Ghashiya,Al-Fajr,Al-Balad,Ash-Shams,Al-Layl,Ad-Duha,Ash-Sharh,At-Tin,Al-Alaq,Al-Qadr,Al-Bayyina,Az-Zalzala,Al-Adiyat,Al-Qaria,At-Takathur,Al-Asr,Al-Humaza,Al-Fil,Quraysh,Al-Maun,Al-Kawthar,Al-Kafirun,An-Nasr,Al-Masad,Al-Ikhlas,Al-Falaq,An-Nas".split(",");
+const SA="الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس".split("،");
+const RC=[["Mishary Al-Afasy","ar.alafasy"],["Abdul Basit (Murattal)","ar.abdulbasitmurattal"],["Mahmoud Al-Husary","ar.husary"],["Al-Minshawi","ar.minshawi"],["Maher Al-Muaiqly","ar.mahermuaiqly"],["Abdurrahman As-Sudais","ar.abdurrahmaansudais"],["Saud Ash-Shuraim","ar.saoodshuraym"],["Ahmed Al-Ajamy","ar.ahmedajamy"]];
+const QA=new Audio();QA.preload="none";let qerr=0,resume=0,started=0;
+const p3=n=>String(n).padStart(3,"0"),fm=t=>isFinite(t)?(t/60|0)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
+const qurl=n=>qerr&&!(S.qrc>0)?"https://server8.mp3quran.net/afs/"+p3(n)+".mp3":"https://cdn.islamic.network/quran/audio-surah/128/"+RC[S.qrc||0][1]+"/"+n+".mp3";
+function qui(){const pl=!QA.paused,n=S.qs;$("qpp").textContent=pl?"Pause":"Lecture";$("mpp").textContent=pl?"Pause":"Lecture";$("qnow").textContent=n?SN[n-1]+" · "+RC[S.qrc||0][0]:"Choisis une sourate";$("mtxt").textContent=n?SN[n-1]:"";$("mini").style.display=n&&(pl||QA.currentTime>0)?"flex":"none";[...$("qlist").children].forEach(b=>b.classList.toggle("on",+b.dataset.n===n))}
+function qms(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:SN[S.qs-1],artist:RC[S.qrc||0][0],album:"Coran",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]})}catch(e){}}
+function qload(n,go){S.qs=n;qerr=0;S.qpos=0;QA.src=qurl(n);if(go){const p=QA.play();if(p)p.catch(()=>{})}qms();qui();save()}
+function qtog(){if(!QA.src){if(S.qs){resume=1;QA.src=qurl(S.qs);qms();QA.play().catch(()=>{})}else qload(1,true);return}QA.paused?QA.play().catch(()=>{}):QA.pause()}
+function qstep(d){qload(((S.qs||1)-1+d+114)%114+1,true)}
+QA.onplay=QA.onpause=qui;QA.onended=()=>qstep(1);QA.onloadedmetadata=()=>{if(resume){QA.currentTime=S.qpos||0;resume=0}};
+QA.ontimeupdate=()=>{$("qt1").textContent=fm(QA.currentTime);$("qt2").textContent=fm(QA.duration);if(QA.duration)$("qseek").value=QA.currentTime/QA.duration*100;if(!QA.paused&&Math.floor(QA.currentTime)%5===0){S.qpos=QA.currentTime;save()}};
+QA.onerror=()=>{if(!qerr&&!(S.qrc>0)){qerr=1;QA.src=qurl(S.qs);QA.play().catch(()=>{})}else $("qnow").textContent="Source audio indisponible. Essaie un autre récitant."};
+$("qseek").oninput=()=>{if(QA.duration)QA.currentTime=$("qseek").value/100*QA.duration};
+if("mediaSession" in navigator){const m=navigator.mediaSession;[["play",()=>QA.play()],["pause",()=>QA.pause()],["previoustrack",()=>qstep(-1)],["nexttrack",()=>qstep(1)]].forEach(([a,f])=>{try{m.setActionHandler(a,f)}catch(e){}})}
+SN.forEach((x,i)=>{const b=document.createElement("button");b.className="opt qi";b.dataset.n=i+1;b.innerHTML="<span>"+(i+1)+". "+x+"</span><span class=\"qa\" lang=\"ar\">"+SA[i]+"</span>";b.onclick=()=>qload(i+1,true);$("qlist").appendChild(b)});
+const nm=s=>s.toLowerCase().replace(/[-’' .]/g,"");
+$("qfind").oninput=()=>{const v=nm($("qfind").value);[...$("qlist").children].forEach(b=>b.style.display=nm(b.textContent).includes(v)?"":"none")};
+RC.forEach((r,i)=>$("qrec").add(new Option(r[0],i)));$("qrec").value=S.qrc||0;
+$("qrec").onchange=()=>{S.qrc=+$("qrec").value;if(S.qs)qload(S.qs,!QA.paused);else save()};
+$("qpp").onclick=$("mpp").onclick=qtog;$("qprev").onclick=()=>qstep(-1);$("qnext").onclick=()=>qstep(1);
+$("tqr").onclick=$("mopen").onclick=()=>$("qur").classList.add("on");$("qclose2").onclick=()=>$("qur").classList.remove("on");
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(AC)AC.resume();wl()}});
+qui();
+
 function snd(k){if(!S.snd||!getAC())return;const t=AC.currentTime,n=theme().n,P={Bois:[260,.1],Perle:[900,.28],Argent:[1350,.45],"Lumière":[1700,.55]}[n];
 const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(P[0]*1.5,t);o.frequency.exponentialRampToValueAtTime(P[0],t+.04);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+P[1]);o.connect(g);g.connect(MG);o.start(t);o.stop(t+P[1]+.05);
 const ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();ns.buffer=NB;bp.type="bandpass";bp.frequency.value=Math.min(P[0]*3,4500);ng.gain.setValueAtTime(.7,t);ng.gain.exponentialRampToValueAtTime(.001,t+.05);ns.connect(bp);bp.connect(ng);ng.connect(MG);ns.start(t);
@@ -268,8 +268,8 @@ function buzz(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}
 function spark(m){const R=pt(TR);for(let i=0;i<m;i++){const a=Math.random()*6.28,v=1+Math.random()*2.5;sparks.push({x:R[0],y:R[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1})}}
 let lock=false;
 function count(){
- if(lock||document.querySelector("#sheet.on,#end.on,#pan.on,#sts.on,#qib.on"))return;
- if(!started){started=1;ambOn();wl()}const n=S.steps[S.i][1];S.c++;S.total++;hist(1);pulse=1;spark(8);
+ if(lock||document.querySelector("#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on"))return;
+ if(!started){started=1;wl()}const n=S.steps[S.i][1];S.c++;S.total++;hist(1);pulse=1;spark(8);
  const b=$("c");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");$("hint").textContent="";
  if(S.c>=n){render();save();lock=true;
   if(S.i<S.steps.length-1){buzz([30,40,30]);snd("step");spark(30);burst={k:"step",t:performance.now()};
@@ -284,17 +284,14 @@ document.addEventListener("keydown",e=>{if(e.code==="Space"||e.code==="Enter"){i
 function restart(){S.i=0;S.c=0;lock=false;$("end").classList.remove("on");render(true);save()}
 $("reset").onclick=()=>{S.c=0;render(true);save()};$("again").onclick=restart;
 $("undo").onclick=()=>{if(S.c>0){S.c--;S.total=Math.max(0,S.total-1);hist(-1);render();save()}};
-$("snd").onclick=e=>{S.snd=!S.snd;e.target.textContent="Son : "+(S.snd?"oui":"non");e.target.setAttribute("aria-pressed",S.snd);save()};
-$("amb").onclick=e=>{S.amb=!S.amb;$("amb").textContent="Récitation : "+(S.amb?"oui":"non");$("amb").setAttribute("aria-pressed",S.amb);save();ambOn()};
-$("vib").onclick=e=>{S.vib=!S.vib;e.target.textContent="Vibration : "+(S.vib?"oui":"non");e.target.setAttribute("aria-pressed",S.vib);save()};
-["undo","reset","snd","amb","vib","menu"].forEach(id=>$(id).addEventListener("pointerdown",e=>e.stopPropagation()));
-$("amb").textContent="Récitation : "+(S.amb?"oui":"non");$("snd").textContent="Son : "+(S.snd?"oui":"non");$("vib").textContent="Vibration : "+(S.vib?"oui":"non");
+$("snd").onclick=()=>{S.snd=!S.snd;lab();save()};$("vib").onclick=()=>{S.vib=!S.vib;lab();save()};
+["undo","reset","snd","vib","menu"].forEach(id=>$(id).addEventListener("pointerdown",e=>e.stopPropagation()));
+lab();
 let tg=33;
 function pick(s){S.steps=s;S.i=0;S.c=0;lock=false;$("sheet").classList.remove("on");render(true);save()}
 PR.forEach(p=>{const b=document.createElement("button");b.className="opt";b.innerHTML=p.name+"<small>"+p.desc+"</small>";b.onclick=()=>pick(p.s);$("progs").appendChild(b)});
 [33,99,100,1000].forEach(n=>{const b=document.createElement("button");b.className="chip"+(n===tg?" on":"");b.textContent=n;b.onclick=()=>{tg=n;[...$("targets").children].forEach(x=>x.classList.toggle("on",x===b))};$("targets").appendChild(b)});
 K.forEach(k=>{const b=document.createElement("button");b.className="opt";b.innerHTML=D[k][1]+"<small>"+D[k][2]+"</small>";b.onclick=()=>pick([[k,tg]]);$("singles").appendChild(b)});
-QR.forEach((r,i)=>{const b=document.createElement("button");b.className="chip"+((S.qr||0)===i?" on":"");b.textContent=r.n;b.onclick=()=>{S.qr=i;qi=0;[...$("recs").children].forEach(x=>x.classList.toggle("on",x===b));save();if(started)ambOn()};$("recs").appendChild(b)});
 $("menu").onclick=()=>$("sheet").classList.add("on");$("close").onclick=()=>$("sheet").classList.remove("on");
 
 const LD={lat:14.7167,lng:-17.4677,name:"Dakar"};
@@ -306,13 +303,14 @@ function prayer(d,o){const R=Math.PI/180,tz=-d.getTimezoneOffset()/60,jd=Date.UT
  const A=a=>Math.acos(Math.max(-1,Math.min(1,(-Math.sin(a*R)-sd)/cd)))/R/15,al=Math.atan(1/(1+Math.tan(Math.abs(la-dec))));
  return{fajr:noon-A(18),sun:noon-A(.833),dhuhr:noon+1/60,asr:noon+Math.acos(Math.max(-1,Math.min(1,(Math.sin(al)-sd)/cd)))/R/15,maghrib:noon+A(.833),isha:noon+A(17)}}
 const hm=h=>{const m=Math.round(((h%24)+24)%24*60)%1440;return String(m/60|0).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const HMN=["Mouharram","Safar","Rabi‘ al-awwal","Rabi‘ ath-thani","Joumada al-oula","Joumada ath-thania","Rajab","Cha‘ban","Ramadan","Chawwal","Dhou al-qi‘da","Dhou al-hijja"];
 const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const PN=[["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","Asr"],["maghrib","Maghrib"],["isha","Isha"]];
 function upd(){const n=new Date();let a="",b="";
  const g=cap(new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(n));
  $("dt1").textContent=g+" · "+hm(n.getHours()+n.getMinutes()/60);
- try{b=new Intl.DateTimeFormat("fr-FR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(n).replace(/\s*(AH|H)$/,"");
-  a=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(n).replace(/\s*هـ?$/,"")+" هـ"}catch(e){}
+ try{const o={};new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(n).forEach(p=>o[p.type]=p.value);const hy=+o.year;if(hy>1300&&hy<1600)b=o.day+" "+HMN[o.month-1]+" "+hy;
+  a=new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-arab",{day:"numeric",month:"long",year:"numeric"}).format(n);if(a.indexOf("هـ")<0)a=""}catch(e){}
  $("dt2").textContent=b+(a?" · "+a:"");
  const t=prayer(n,loc()),now=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;let nx=PN.find(p=>t[p[0]]>now),h;
  if(nx)h=t[nx[0]];else{nx=PN[0];h=prayer(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),loc()).fajr+24}
@@ -330,12 +328,12 @@ function op(){$("pan").classList.add("on");rp()}
 $("dtn").onclick=op;$("pclose").onclick=()=>$("pan").classList.remove("on");
 $("pprev").onclick=()=>{pm=new Date(pm.getFullYear(),pm.getMonth()-1,1);rp()};$("pnext").onclick=()=>{pm=new Date(pm.getFullYear(),pm.getMonth()+1,1);rp()};
 $("pdak").onclick=()=>{delete S.loc;save();rp();upd()};
-$("pgeo").onclick=()=>{if(!navigator.geolocation){$("ploc").textContent="Position indisponible";return}navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude,name:"Ma position"};save();rp();upd()},()=>{$("ploc").textContent="Position refusée"},{timeout:8000})};
+$("pgeo").onclick=()=>{if(!navigator.geolocation){$("ploc").textContent="Position indisponible";return}navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude,name:"Ma position"};save();rp();upd();qr()},()=>{$("ploc").textContent="Position refusée"},{timeout:8000})};
 const dk=d=>{d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function hist(n){S.hist=S.hist||{};const k=dk();S.hist[k]=Math.max(0,(S.hist[k]||0)+n)}
 let WL,AK={};
 async function wl(){try{if(S.wl!==false&&navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}}catch(e){}}
-function lab(){$("twl").textContent="Écran : "+(S.wl!==false?"allumé":"normal");$("tal").textContent="Alertes : "+(S.al?"oui":"non")}
+function lab(){const t=(id,l,on)=>{const e=$(id);e.textContent=l;e.classList.toggle("onb",!!on)};t("twl","Écran",S.wl!==false);t("tal","Alertes",S.al);t("snd","Son",S.snd);t("vib","Vibration",S.vib)}
 $("twl").onclick=()=>{S.wl=S.wl===false;if(S.wl)wl();else{try{WL&&WL.release()}catch(e){}WL=null}lab();save()};
 $("tal").onclick=()=>{if(S.al){S.al=false;lab();save();return}if(!window.Notification){$("hint").textContent="Alertes non prises en charge";return}Notification.requestPermission().then(p=>{S.al=p==="granted";if(!S.al)$("hint").textContent="Notifications bloquées ici : utilise la version Netlify";lab();save()})};
 function notify(x){buzz([200,100,200]);$("hint").textContent="Heure de la prière : "+x;try{const f=()=>new Notification("Heure de la prière",{body:x});if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.showNotification?r.showNotification("Heure de la prière",{body:x,icon:"icon-192.png",tag:"salat"}):f()).catch(f);else f()}catch(e){}}
@@ -347,10 +345,16 @@ function rs(){const h=S.hist||{},days=[];for(let i=6;i>=0;i--){const d=new Date(
  $("sbars").innerHTML=days.map(([d,v])=>`<div class="bar"><span>${v}</span><i style="height:${Math.round(v/mx*80)}%"></i><em>${new Intl.DateTimeFormat("fr-FR",{weekday:"short"}).format(d)}</em></div>`).join("")}
 $("tst").onclick=()=>{rs();$("sts").classList.add("on")};$("sclose").onclick=()=>$("sts").classList.remove("on");
 function qb(o){const R=Math.PI/180,f1=o.lat*R,f2=21.4225*R,dl=(39.8262-o.lng)*R;return(Math.atan2(Math.sin(dl)*Math.cos(f2),Math.cos(f1)*Math.sin(f2)-Math.sin(f1)*Math.cos(f2)*Math.cos(dl))/R+360)%360}
-let hd=null;
-function qr(){const b=qb(loc());$("qtxt").textContent="Qibla : "+Math.round(b)+"° depuis "+(loc().name==="Dakar"?"Dakar":"ta position")+(hd==null?" · nord en haut. Active la boussole pour t’orienter.":"");$("qa").setAttribute("transform","rotate("+(hd==null?b:b-hd)+")");$("qn").setAttribute("transform","rotate("+(hd==null?0:-hd)+")")}
-function oh(e){let v=e.webkitCompassHeading;if(v==null&&e.alpha!=null&&(e.absolute||e.type==="deviceorientationabsolute"))v=(360-e.alpha)%360;if(v!=null){hd=v;qr()}}
-$("qon").onclick=async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const p=await DeviceOrientationEvent.requestPermission();if(p!=="granted")return}addEventListener("deviceorientationabsolute",oh,true);addEventListener("deviceorientation",oh,true);$("qtxt").textContent="Recherche du capteur…";setTimeout(()=>{if(hd==null)$("qtxt").textContent="Le capteur est bloqué dans cette version (page intégrée à claude.ai). Ouvre l’app installée depuis Netlify. Direction fixe : "+Math.round(qb(loc()))+"°, nord en haut."},2500)}catch(e){$("qtxt").textContent="Boussole indisponible sur cet appareil"}};
+let hd=null,sn=null;
+const cd=b=>["N","NE","E","SE","S","SO","O","NO"][Math.round(b/45)%8];
+function qr(){const b=qb(loc());$("qtxt").textContent="Qibla : "+Math.round(b)+"° ("+cd(b)+") depuis "+(loc().name==="Dakar"?"Dakar. Appuie sur « Ma position » pour plus de précision.":"ta position")+(hd==null?"":" · boussole active");$("qa").setAttribute("transform","rotate("+(hd==null?b:b-hd)+")");$("qn").setAttribute("transform","rotate("+(hd==null?0:-hd)+")")}
+function shd(v){hd=hd==null?v:(hd+((v-hd+540)%360-180)*.3+360)%360;qr()}
+function oh(e){let v=e.webkitCompassHeading;if(v==null&&e.alpha!=null&&(e.absolute||e.type==="deviceorientationabsolute"))v=(360-e.alpha)%360;if(v!=null)shd(v)}
+$("qon").onclick=async()=>{hd=null;$("qtxt").textContent="Recherche du capteur…";try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){if(await DeviceOrientationEvent.requestPermission()!=="granted"){$("qtxt").textContent="Autorisation refusée";return}}}catch(e){}
+addEventListener("deviceorientationabsolute",oh,true);addEventListener("deviceorientation",oh,true);
+setTimeout(()=>{if(hd==null&&window.AbsoluteOrientationSensor&&!sn){try{sn=new AbsoluteOrientationSensor({frequency:20,referenceFrame:"screen"});sn.onreading=()=>{const q=sn.quaternion;shd((360-Math.atan2(2*(q[3]*q[2]+q[0]*q[1]),1-2*(q[1]*q[1]+q[2]*q[2]))*180/Math.PI)%360)};sn.onerror=()=>{};sn.start()}catch(e){}}},1200);
+setTimeout(()=>{if(hd==null)$("qtxt").textContent="Aucune donnée de boussole reçue. Vérifie dans Chrome : ⋮ > Paramètres > Paramètres des sites > Capteurs de mouvement = autorisés. Sinon ton téléphone n’a peut-être pas de capteur magnétique. Direction fixe : "+Math.round(qb(loc()))+"° ("+cd(qb(loc()))+"), nord en haut."},4500)};
+$("qgeo").onclick=()=>$("pgeo").click();
 $("tqb").onclick=()=>{qr();$("qib").classList.add("on")};$("qclose").onclick=()=>$("qib").classList.remove("on");
 const stars=Array.from({length:50},()=>({x:Math.random(),y:Math.random()*.55,s:Math.random()*1.6+.4,p:Math.random()*6}));
 let thI=-1,thT=0;
