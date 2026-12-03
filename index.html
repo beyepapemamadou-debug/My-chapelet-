@@ -75,7 +75,8 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 .hcard{width:100%;background:#ffffff12;border:1px solid #ffffff26;border-radius:18px;padding:14px 16px;font-size:14px}
 .hn{display:flex;justify-content:space-between;align-items:center;gap:10px}.hn small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.hn b{font-size:20px;color:#f3d58a}#hcd{color:var(--mute);font-size:13px}
 .hbig{width:100%;padding:16px;border-radius:16px;border:0;font-weight:600;font-size:16px;color:#1a1205;background:linear-gradient(135deg,#f6dc96,#c9922e);box-shadow:0 8px 28px #c9922e55}
-.hgrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.hgrid button{border-radius:16px;padding:14px 6px;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:4px}.hgrid span{font-size:13px}
+.hgrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.hgrid button{border-radius:16px;padding:14px 6px;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:4px}.hgrid span{font-size:13px}.hcred{margin:auto 0 0;padding-top:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#f3d58acc}
+.hcred{margin:auto 0 0;padding-top:18px;font-size:12px;letter-spacing:.12em;color:#f3d58a99}
 </style>
 </head>
 <body>
@@ -111,9 +112,10 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <h2>Horaires de prière</h2>
  <div class="row" style="align-items:center;justify-content:space-between"><span id="ploc"></span><span class="row"><button id="pgeo" class="chip">Ma position</button><button id="pdak" class="chip">Dakar</button></span></div>
  <div class="row" style="align-items:center;margin:10px 0 2px"><select id="adsel" aria-label="Muezzin" style="flex:1"></select><button id="adtg" class="chip"></button></div><div class="row"><button id="adtest" class="chip">Écouter l’adhan</button><button id="adstop" class="chip">Arrêter</button></div>
+ <div class="row" style="margin-top:8px"><button id="duatg" class="chip"></button><button id="duatest" class="chip">Écouter l’invocation</button></div>
  <div class="row" style="align-items:center;justify-content:space-between;margin:12px 0 6px"><button id="pprev" class="chip" aria-label="Mois précédent">‹</button><b id="pmon"></b><button id="pnext" class="chip" aria-label="Mois suivant">›</button></div>
  <div class="tw"><table id="ptab"></table></div>
- <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. L’adhan retentit à l’heure si l’app est ouverte (non fermée) et si « Alertes » est activé. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
+ <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Dans le navigateur, l’adhan retentit à l’heure seulement si l’app reste ouverte et si « Alertes » est activé. Avec l’APK, les alertes sonnent aussi app fermée. L’invocation est lue par la voix arabe de ton téléphone, 15 min après l’adhan. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
  <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
 </div></div>
 <div id="sts"><div class="card"><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
@@ -135,6 +137,8 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 <div class="hcard hn"><div style="text-align:left"><small>Prochaine prière</small><b id="hnx">—</b></div><div id="hcd"></div></div>
 <button id="hgo" class="hbig">Commencer le dhikr</button>
 <div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button></div>
+<p class="hcred">Created by Papi el capo</p>
+<p class="hcred">Created by Papi el capo</p>
 </div></div>
 <script>
 const D={
@@ -161,6 +165,9 @@ const PR=[
 {name:"Dhikr du jour",desc:"15 invocations, 3 fois chacune",s:DAY.map(k=>[k,3])},
 {name:"Istighfar",desc:"Astaghfirullah, 100 fois",s:[["ast",100]]}
 ];
+
+
+
 
 
 
@@ -342,7 +349,7 @@ function upd(){const n=new Date();let a="",b="";
  const t=prayer(n,loc()),now=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;let nx=PN.find(p=>t[p[0]]>now),h;
  if(nx)h=t[nx[0]];else{nx=PN[0];h=prayer(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),loc()).fajr+24}
  const m=Math.max(0,Math.round((h-now)*60));
- chk(t,now);$("dtn").innerHTML=nx[1]+" "+hm(h)+"<b>dans "+(m>=60?(m/60|0)+" h ":"")+m%60+" min</b>"}
+ chk(t,now);$("dtn").innerHTML=nx[1]+" "+hm(h)+"<b>dans "+(m>=60?(m/60|0)+" h ":"")+m%60+" min</b>";$("hnx").textContent=nx[1]+" "+hm(h);$("hcd").textContent="dans "+(m>=60?(m/60|0)+" h ":"")+m%60+" min";$("hd1").textContent=g;$("hd2").textContent=$("dt2").textContent}
 let pm=new Date();pm=new Date(pm.getFullYear(),pm.getMonth(),1);
 function rp(){const o=loc(),y=pm.getFullYear(),mo=pm.getMonth(),nd=new Date(y,mo+1,0).getDate(),td=new Date();
  $("ploc").textContent=o.name==="Dakar"?"Lieu : Dakar":"Lieu : ma position";
@@ -354,16 +361,16 @@ function rp(){const o=loc(),y=pm.getFullYear(),mo=pm.getMonth(),nd=new Date(y,mo
 function op(){$("pan").classList.add("on");rp()}
 $("dtn").onclick=op;$("pclose").onclick=()=>$("pan").classList.remove("on");
 $("pprev").onclick=()=>{pm=new Date(pm.getFullYear(),pm.getMonth()-1,1);rp()};$("pnext").onclick=()=>{pm=new Date(pm.getFullYear(),pm.getMonth()+1,1);rp()};
-$("pdak").onclick=()=>{delete S.loc;save();rp();upd()};
-$("pgeo").onclick=()=>{if(!navigator.geolocation){$("ploc").textContent="Position indisponible";return}navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude,name:"Ma position"};save();rp();upd();qr()},()=>{$("ploc").textContent="Position refusée"},{timeout:8000})};
+$("pdak").onclick=()=>{delete S.loc;save();rp();upd();resch()};
+$("pgeo").onclick=()=>{if(!navigator.geolocation){$("ploc").textContent="Position indisponible";return}navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude,name:"Ma position"};save();rp();upd();qr();resch()},()=>{$("ploc").textContent="Position refusée"},{timeout:8000})};
 const dk=d=>{d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function hist(n){S.hist=S.hist||{};const k=dk();S.hist[k]=Math.max(0,(S.hist[k]||0)+n)}
 let WL,AK={};
 async function wl(){try{if(S.wl!==false&&navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}}catch(e){}}
 function lab(){const t=(id,l,on)=>{const e=$(id);e.textContent=l;e.classList.toggle("onb",!!on)};t("twl","Écran",S.wl!==false);t("tal","Alertes",S.al);t("snd","Son",S.snd);t("vib","Vibration",S.vib)}
 $("twl").onclick=()=>{S.wl=S.wl===false;if(S.wl)wl();else{try{WL&&WL.release()}catch(e){}WL=null}lab();save()};
-$("tal").onclick=()=>{if(S.al){S.al=false;lab();save();return}if(!window.Notification){$("hint").textContent="Alertes non prises en charge";return}Notification.requestPermission().then(p=>{S.al=p==="granted";if(!S.al)$("hint").textContent="Notifications bloquées ici : utilise la version Netlify";lab();save()})};
-function notify(x,k){buzz([200,100,200]);adhan(k==="fajr");$("hint").textContent="Heure de la prière : "+x;try{const f=()=>new Notification("Heure de la prière",{body:x});if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.showNotification?r.showNotification("Heure de la prière",{body:x,icon:"icon-192.png",tag:"salat",requireInteraction:true}):f()).catch(f);else f()}catch(e){}}
+$("tal").onclick=()=>{if(CAPN){S.al=!S.al;lab();save();if(S.al)nativeSchedule();else nativeCancel();return}if(S.al){S.al=false;lab();save();return}if(!window.Notification){$("hint").textContent="Alertes non prises en charge";return}Notification.requestPermission().then(p=>{S.al=p==="granted";if(!S.al)$("hint").textContent="Notifications bloquées ici : utilise la version Netlify";lab();save()})};
+function notify(x,k){buzz([200,100,200]);adhan(k==="fajr");if(!S.duaoff)setTimeout(dua,15*60000);$("hint").textContent="Heure de la prière : "+x;try{const f=()=>new Notification("Heure de la prière",{body:x+"\n"+remStr(k)});if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(r=>r&&r.showNotification?r.showNotification("Heure de la prière",{body:x+"\n"+remStr(k),icon:"icon-192.png",tag:"salat",requireInteraction:true}):f()).catch(f);else f()}catch(e){}}
 function chk(t,now){if(!S.al||!window.Notification||Notification.permission!=="granted")return;const nm=Math.floor(now*60);PN.forEach(p=>{const m=Math.round(t[p[0]]*60),k=dk()+p[0];if(nm>=m&&nm<m+2&&!AK[k]){AK[k]=1;notify(p[1]+" "+hm(t[p[0]]),p[0])}})}
 function rs(){const h=S.hist||{},days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([d,h[dk(d)]||0])}
  let st=0,d=new Date();if(!h[dk(d)])d.setDate(d.getDate()-1);while(h[dk(d)]>0){st++;d.setDate(d.getDate()-1)}
@@ -397,7 +404,7 @@ function scene(now,c){const i=T.indexOf(theme());if(i!==thI){thI=i;thT=now}ctx.s
  ctx.restore()}
 const ADH=[["Makkah","adhan/makkah.mp3"],["Mishary Alafasy","adhan/alafasy.mp3"],["Abdul Basit","adhan/basit.mp3"],["Mansour Az-Zahrani","adhan/zahrani.mp3"]];
 const AU=new Audio();let qWas=0;
-ADH.forEach((a,i)=>$("adsel").add(new Option(a[0],i)));$("adsel").value=S.ad||0;$("adsel").onchange=()=>{S.ad=+$("adsel").value;save()};
+ADH.forEach((a,i)=>$("adsel").add(new Option(a[0],i)));$("adsel").value=S.ad||0;$("adsel").onchange=()=>{S.ad=+$("adsel").value;save();resch()};
 function adlab(){$("adtg").textContent="Adhan avec l’alerte : "+(S.adoff?"non":"oui");$("adtg").classList.toggle("onb",!S.adoff)}
 $("adtg").onclick=()=>{S.adoff=!S.adoff;adlab();save()};
 function adhan(fj,force){if(S.adoff&&!force)return;if(!QA.paused){QA.pause();qWas=1}AU.src=fj?"adhan/fajr.mp3":ADH[S.ad||0][1];AU.volume=1;AU.play().catch(()=>{$("hint").textContent="Adhan non lu : touche l’écran une fois (ou utilise la version Netlify)"})}
@@ -407,8 +414,53 @@ function sunpos(o){const n=new Date(),t=prayer(n,o),R=Math.PI/180,H=(n.getHours(
 let gw=null;
 function startGPS(){if(gw!==null||!navigator.geolocation)return;gw=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(!S.loc||S.loc.name!=="Ma position"){S.loc={lat:c.latitude,lng:c.longitude,name:"Ma position"};save();upd()}if(c.heading!=null&&!isNaN(c.heading)&&c.speed>.8)shd(c.heading);else qr()},()=>{},{enableHighAccuracy:true,maximumAge:3000})}
 function stopGPS(){if(gw!==null){navigator.geolocation.clearWatch(gw);gw=null}}
-$("hgo").onclick=()=>$("home").classList.remove("on");$("hq").onclick=()=>$("tqr").click();$("hp").onclick=()=>$("dtn").click();$("hb").onclick=()=>$("tqb").click();$("hs").onclick=()=>$("tst").click();$("hbtn").onclick=()=>$("home").classList.add("on");
-lab();upd();setInterval(upd,15000);
+$("hgo").onclick=()=>$("home").classList.remove("on");$("hq").onclick=()=>$("tqr").click();$("hp").onclick=()=>$("dtn").click();$("hb").onclick=()=>$("tqb").click();$("hs").onclick=()=>$("tst").click();$("hbtn").onclick=()=>{$("home").classList.add("on");uph()};
+const REM=[
+["Hadith","Les actes ne valent que par les intentions.","Boukhari et Muslim"],
+["Hadith","Le meilleur d’entre vous est celui qui apprend le Coran et l’enseigne.","Boukhari"],
+["Hadith","Sourire à ton frère est une aumône.","Tirmidhi"],
+["Hadith","Le plus aimé des actes auprès d’Allah est le plus régulier, même s’il est petit.","Boukhari et Muslim"],
+["Hadith","Le fort n’est pas celui qui terrasse, mais celui qui se maîtrise dans la colère.","Boukhari et Muslim"],
+["Hadith","Que celui qui croit en Allah et au Jour dernier dise du bien, ou qu’il se taise.","Boukhari et Muslim"],
+["Hadith","Facilitez et ne rendez pas les choses difficiles, annoncez la bonne nouvelle et ne faites pas fuir.","Boukhari et Muslim"],
+["Hadith","Deux paroles légères sur la langue, lourdes dans la balance : SubhanAllahi wa bihamdihi, SubhanAllahil ‘Azim.","Boukhari et Muslim"],
+["Coran","Souvenez-vous de Moi, Je me souviendrai de vous.","Sourate 2, verset 152"],
+["Coran","C’est par le rappel d’Allah que les cœurs se tranquillisent.","Sourate 13, verset 28"],
+["Coran","Avec la difficulté vient certes une facilité.","Sourate 94, verset 5"],
+["Petit poème","Un grain, puis un autre grain,\nle chapelet devient chemin.","Rappel"],
+["Petit poème","Chaque prière est une lumière\nqui éclaire un peu la terre.","Rappel"],
+["Petit poème","Respire, dis son nom, et sois en paix :\nle cœur se repose dans le rappel.","Rappel"]];
+const remAt=(d,k)=>REM[(d*5+k+new Date().getDate())%REM.length];
+const remStr=k=>{const i=Math.max(0,PN.findIndex(p=>p[0]===k)),r=remAt(0,i);return r[0]+" : "+r[1]+" ("+r[2]+")"};
+const DUA="أَسْتَغْفِرُ ٱللَّٰهَ، أَسْتَغْفِرُ ٱللَّٰهَ، أَسْتَغْفِرُ ٱللَّٰهَ. ٱللَّٰهُمَّ أَنتَ ٱلسَّلَامُ وَمِنكَ ٱلسَّلَامُ، تَبَارَكْتَ يَا ذَا ٱلْجَلَالِ وَٱلْإِكْرَامِ. رَبَّنَا آتِنَا فِي ٱلدُّنْيَا حَسَنَةً وَفِي ٱلْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ. آمِين";
+function dua(){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(DUA);u.lang="ar-SA";u.rate=.8;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function dlab(){$("duatg").textContent="Invocation après la prière : "+(S.duaoff?"non":"oui");$("duatg").classList.toggle("onb",!S.duaoff)}
+$("duatg").onclick=()=>{S.duaoff=!S.duaoff;dlab();save()};$("duatest").onclick=dua;dlab();
+const CAPN=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const LN=(m,o)=>{const C=window.Capacitor;const P=C.Plugins&&C.Plugins.LocalNotifications;return P&&P[m]?P[m](o):C.nativePromise("LocalNotifications",m,o)};
+const CH=[["makkah","Makkah"],["alafasy","Mishary Alafasy"],["basit","Abdul Basit"],["zahrani","Mansour Az-Zahrani"],["fajr","Adhan du Fajr"]];
+let rt=0;function resch(){if(!CAPN||!S.al)return;clearTimeout(rt);rt=setTimeout(nativeSchedule,800)}
+async function nativeCancel(){try{const p=await LN("getPending");if(p.notifications&&p.notifications.length)await LN("cancel",{notifications:p.notifications.map(x=>({id:x.id}))})}catch(e){}}
+async function nativeSchedule(){try{
+ let p=await LN("checkPermissions");if(p.display!=="granted")p=await LN("requestPermissions");if(p.display!=="granted"){$("hint").textContent="Autorise les notifications pour l’adhan";return}
+ try{const e=await LN("checkExactNotificationSetting");if(e.exact_alarm!=="granted"){$("hint").textContent="Autorise « Alarmes et rappels » pour l’heure exacte";await LN("changeExactNotificationSetting")}}catch(e){}
+ for(const c of CH)await LN("createChannel",{id:"adhan_"+c[0],name:"Adhan · "+c[1],description:"Appel à la prière",importance:5,visibility:1,sound:"adhan_"+c[0]+".mp3",vibration:true,lights:true});
+ await LN("createChannel",{id:"rappel",name:"Rappels après la prière",importance:4,visibility:1,vibration:true});
+ await nativeCancel();
+ const o=loc(),now=Date.now(),L=[],mu=CH[S.ad||0][0];
+ for(let d=0;d<7;d++){const day=new Date();day.setDate(day.getDate()+d);const t=prayer(day,o);
+  PN.forEach((q,k)=>{const at=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,0,0,Math.round(t[q[0]]*3600000)).getTime();if(at<now+5000)return;const r=remAt(d,k);
+   L.push({id:1000+d*10+k,title:"🕌 "+q[1]+" · "+hm(t[q[0]]),body:"C’est l’heure de la prière. "+r[0]+" : "+r[1],largeBody:"C’est l’heure de la prière.\n"+r[0]+" : "+r[1]+" ("+r[2]+")",channelId:"adhan_"+(q[0]==="fajr"?"fajr":mu),schedule:{at:new Date(at),allowWhileIdle:true}});
+   L.push({id:2000+d*10+k,title:"Après la prière · "+q[1],body:"Astaghfirullah ×3, Allahumma anta as-salam… Amîn.",channelId:"rappel",schedule:{at:new Date(at+15*60000),allowWhileIdle:true}})})}
+ await LN("schedule",{notifications:L});$("hint").textContent="Alertes programmées pour 7 jours"
+}catch(e){$("hint").textContent="Alertes natives indisponibles"}}
+function uph(){const n=new Date();
+ try{$("hd1").textContent=cap(new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(n))}catch(e){$("hd1").textContent=n.toLocaleDateString()}
+ try{$("hd2").textContent=$("dt2").textContent}catch(e){}
+ try{const t=prayer(n,loc()),now=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;let x=PN.find(p=>t[p[0]]>now),h;
+  if(x)h=t[x[0]];else{x=PN[0];h=prayer(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),loc()).fajr+24}
+  const m=Math.max(0,Math.round((h-now)*60));$("hnx").textContent=x[1]+" "+hm(h);$("hcd").textContent="dans "+(m>=60?(m/60|0)+" h ":"")+m%60+" min"}catch(e){$("hnx").textContent="Ouvre « Prières »";$("hcd").textContent="Erreur : "+e.message}}
+lab();try{upd()}catch(e){}uph();setInterval(()=>{try{upd()}catch(e){}uph()},15000);if(CAPN&&S.al)nativeSchedule();
 
 render(true);size();requestAnimationFrame(draw);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
