@@ -40,9 +40,9 @@ button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 #cnt small{font-size:clamp(14px,2.4dvh,20px);color:var(--mute)}
 #hint{font-size:12px;color:var(--mute);height:15px;margin-top:2px}
 footer{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 12px 10px}
-#sheet,#end,#pan,#sts,#qib,#qur{position:fixed;inset:0;background:#050b0dcc;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet,#end,#pan,#sts,#qib,#qur,#nom{position:fixed;inset:0;background:#050b0dcc;display:none;align-items:flex-end;justify-content:center;z-index:5}
 #end{align-items:center;text-align:center}
-#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on{display:flex}
+#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#nom.on{display:flex}
 .card{width:100%;max-width:520px;max-height:85dvh;overflow:auto;background:#12242a;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 #end .card{border-radius:22px;max-width:340px;margin:0 20px;padding:28px 22px}
 .card h2{margin:0 0 12px;font-size:17px}.card h3{margin:18px 0 8px;font-size:14px;color:var(--mute);font-weight:600}
@@ -60,7 +60,7 @@ th,td{padding:7px 2px}th{color:var(--mute);font-weight:600;position:sticky;top:0
 td:first-child,th:first-child{text-align:left;padding-left:6px}
 tr.today td{background:#ffffff1c;color:var(--g);font-weight:600}
 #pnote{font-size:11px;color:var(--mute);margin:10px 0 0}
-#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:0 12px 6px}#tools button,footer button{padding:6px 2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.onb{border-color:var(--g)!important;color:var(--g)}
+#tools{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:0 10px 6px}#tools button,footer button{padding:6px 1px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.onb{border-color:var(--g)!important;color:var(--g)}
 #stb{display:flex;gap:8px}.tile{flex:1;background:#ffffff14;border-radius:14px;padding:12px 6px;text-align:center;font-size:12px;color:var(--mute)}.tile b{display:block;font-size:24px;color:var(--g)}
 #sbars{display:flex;gap:6px;height:130px;margin-top:16px}.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--mute)}.bar i{width:100%;background:var(--g);border-radius:6px 6px 0 0;min-height:2px;margin:2px 0}.bar em{font-style:normal}
 #mini{display:none;align-items:center;gap:8px;margin:0 12px 6px;padding:4px 6px 4px 12px;border:1px solid #ffffff30;border-radius:999px;background:#ffffff14;font-size:12px}#mini span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mini button{padding:5px 12px;font-size:12px}
@@ -77,6 +77,8 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 .hbig{width:100%;padding:16px;border-radius:16px;border:0;font-weight:600;font-size:16px;color:#1a1205;background:linear-gradient(135deg,#f6dc96,#c9922e);box-shadow:0 8px 28px #c9922e55}
 .hgrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.hgrid button{border-radius:16px;padding:14px 6px;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:4px}.hgrid span{font-size:13px}.hcred{margin:auto 0 0;padding-top:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#f3d58acc}
 .hcred{margin:auto 0 0;padding-top:18px;font-size:12px;letter-spacing:.12em;color:#f3d58a99}
+.hgrid .hwide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;font-size:18px;border-color:#f3d58a77;color:#f3d58a}
+#nlist{max-height:46dvh;overflow:auto;margin-top:8px}#nlist .qi b{display:block;font-weight:600}#nlist .qa{font-size:22px;color:#f3d58a;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -85,7 +87,7 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <header><span style="display:flex;gap:6px"><button id="hbtn" aria-label="Accueil">⌂</button><button id="menu">Choisir un dhikr</button></span><span id="step"></span></header>
  <div id="seg"></div>
  <div id="dt"><div><div id="dt1"></div><div id="dt2"></div></div><button id="dtn" aria-label="Horaires de prière">Prières</button></div>
- <div id="tools"><button id="tst">Stats</button><button id="tqb">Qibla</button><button id="tal">Alertes</button><button id="twl">Écran</button><button id="tqr">Coran</button></div>
+ <div id="tools"><button id="tst">Stats</button><button id="tqb">Qibla</button><button id="tal">Alertes</button><button id="twl">Écran</button><button id="tqr">Coran</button><button id="tno">Noms</button></div>
  <div id="mini"><button id="mpp">Lecture</button><span id="mtxt"></span><button id="mopen">Coran</button></div>
  <div id="stage" role="button" tabindex="0" aria-label="Toucher pour compter">
   <div id="txt"><div id="ar" lang="ar"></div><p id="tr"></p><p id="fr"></p>
@@ -115,7 +117,7 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <div class="row" style="margin-top:8px"><button id="duatg" class="chip"></button><button id="duatest" class="chip">Écouter l’invocation</button></div>
  <div class="row" style="align-items:center;justify-content:space-between;margin:12px 0 6px"><button id="pprev" class="chip" aria-label="Mois précédent">‹</button><b id="pmon"></b><button id="pnext" class="chip" aria-label="Mois suivant">›</button></div>
  <div class="tw"><table id="ptab"></table></div>
- <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Dans le navigateur, l’adhan retentit à l’heure seulement si l’app reste ouverte et si « Alertes » est activé. Avec l’APK, les alertes sonnent aussi app fermée. L’invocation est lue par la voix arabe de ton téléphone, 15 min après l’adhan. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
+ <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Dans le navigateur, l’adhan retentit à l’heure seulement si l’app reste ouverte et si « Alertes » est activé. Avec l’APK, les alertes sonnent aussi app fermée. 15 min après l’adhan, l’app lit une vraie récitation de duas du Coran (2:201 et 3:8, voix Alafasy). Pour ta propre audio d’invocation avec « Amîn », place-la dans dua/dua.mp3. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
  <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
 </div></div>
 <div id="sts"><div class="card"><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
@@ -136,10 +138,15 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 <div class="hcard"><div id="hd1" style="font-weight:600"></div><div id="hd2" style="color:var(--mute);font-size:13px;margin-top:2px"></div></div>
 <div class="hcard hn"><div style="text-align:left"><small>Prochaine prière</small><b id="hnx">—</b></div><div id="hcd"></div></div>
 <button id="hgo" class="hbig">Commencer le dhikr</button>
-<div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button></div>
+<div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button><button id="hno" class="hwide">✨<span>Les 99 noms d’Allah</span></button></div>
 <p class="hcred">Created by Papi el capo</p>
 <p class="hcred">Created by Papi el capo</p>
 </div></div>
+<div id="nom"><div class="card"><h2>Les 99 noms d’Allah</h2>
+<p id="pnote" style="margin:0 0 8px">Asma ul Husna : arabe, translittération et sens. Choisis le nombre de répétitions, puis touche un nom pour le compter.</p>
+<input id="nfind" placeholder="Rechercher un nom" aria-label="Rechercher"><div class="row" id="ntg" style="margin:6px 0"></div>
+<button id="nall" class="chip" style="width:100%">Parcours des 99 noms, un par un</button><div id="nlist"></div>
+<button id="nclose" style="margin-top:10px;width:100%">Fermer</button></div></div>
 <script>
 const D={
 ast:["أَسْتَغْفِرُ ٱللَّٰهَ","Astaghfirullah","Je demande pardon à Allah"],
@@ -179,7 +186,111 @@ const PR=[
 
 
 
+
+
 const $=id=>document.getElementById(id);
+const NOMS=`Allah|الله|Allah, le Dieu unique
+Ar-Rahman|الرحمن|Le Tout Miséricordieux
+Ar-Rahim|الرحيم|Le Très Miséricordieux
+Al-Malik|الملك|Le Souverain
+Al-Quddus|القدوس|Le Saint
+As-Salam|السلام|La Paix, source de paix
+Al-Mu’min|المؤمن|Celui qui accorde la sécurité
+Al-Muhaymin|المهيمن|Le Protecteur, le Vigilant
+Al-‘Aziz|العزيز|Le Tout-Puissant
+Al-Jabbar|الجبار|Celui qui répare et contraint
+Al-Mutakabbir|المتكبر|Le Suprême en grandeur
+Al-Khaliq|الخالق|Le Créateur
+Al-Bari’|البارئ|Celui qui façonne l’existence
+Al-Musawwir|المصور|Celui qui donne les formes
+Al-Ghaffar|الغفار|Celui qui pardonne sans cesse
+Al-Qahhar|القهار|Le Dominateur
+Al-Wahhab|الوهاب|Le Donateur
+Ar-Razzaq|الرزاق|Le Pourvoyeur
+Al-Fattah|الفتاح|Celui qui ouvre, le Juge
+Al-‘Alim|العليم|L’Omniscient
+Al-Qabid|القابض|Celui qui resserre
+Al-Basit|الباسط|Celui qui étend
+Al-Khafid|الخافض|Celui qui abaisse
+Ar-Rafi’|الرافع|Celui qui élève
+Al-Mu‘izz|المعز|Celui qui accorde la puissance
+Al-Mudhill|المذل|Celui qui humilie
+As-Sami’|السميع|Celui qui entend tout
+Al-Basir|البصير|Celui qui voit tout
+Al-Hakam|الحكم|Le Juge
+Al-‘Adl|العدل|Le Juste
+Al-Latif|اللطيف|Le Subtil, le Bienveillant
+Al-Khabir|الخبير|Le Parfaitement Informé
+Al-Halim|الحليم|Le Longanime
+Al-‘Azim|العظيم|L’Immense
+Al-Ghafur|الغفور|Le Pardonneur
+Ash-Shakur|الشكور|Le Reconnaissant
+Al-‘Ali|العلي|Le Très Haut
+Al-Kabir|الكبير|Le Grand
+Al-Hafiz|الحفيظ|Le Gardien
+Al-Muqit|المقيت|Celui qui nourrit et soutient
+Al-Hasib|الحسيب|Celui qui suffit et demande des comptes
+Al-Jalil|الجليل|Le Majestueux
+Al-Karim|الكريم|Le Généreux
+Ar-Raqib|الرقيب|Le Vigilant
+Al-Mujib|المجيب|Celui qui exauce
+Al-Wasi’|الواسع|Le Vaste, l’Immense en bienfaits
+Al-Hakim|الحكيم|Le Sage
+Al-Wadud|الودود|Le Très Aimant
+Al-Majid|المجيد|Le Glorieux
+Al-Ba’ith|الباعث|Celui qui ressuscite
+Ash-Shahid|الشهيد|Le Témoin
+Al-Haqq|الحق|La Vérité
+Al-Wakil|الوكيل|Le Garant
+Al-Qawi|القوي|Le Fort
+Al-Matin|المتين|L’Inébranlable
+Al-Wali|الولي|Le Protecteur, l’Allié
+Al-Hamid|الحميد|Le Digne de louange
+Al-Muhsi|المحصي|Celui qui dénombre tout
+Al-Mubdi’|المبدئ|Celui qui commence la création
+Al-Mu‘id|المعيد|Celui qui recommence
+Al-Muhyi|المحيي|Celui qui donne la vie
+Al-Mumit|المميت|Celui qui donne la mort
+Al-Hayy|الحي|Le Vivant
+Al-Qayyum|القيوم|Celui qui subsiste par Lui-même
+Al-Wajid|الواجد|Celui qui ne manque de rien
+Al-Majid|الماجد|Le Noble, le Glorieux
+Al-Wahid|الواحد|L’Unique
+Al-Ahad|الأحد|L’Un, l’Absolu
+As-Samad|الصمد|Le Seul à être imploré
+Al-Qadir|القادر|Le Capable
+Al-Muqtadir|المقتدر|Le Tout-Puissant
+Al-Muqaddim|المقدم|Celui qui avance
+Al-Mu’akhkhir|المؤخر|Celui qui retarde
+Al-Awwal|الأول|Le Premier
+Al-Akhir|الآخر|Le Dernier
+Az-Zahir|الظاهر|L’Apparent
+Al-Batin|الباطن|Le Caché
+Al-Wali|الوالي|Le Gouverneur
+Al-Muta‘ali|المتعالي|Le Très Élevé
+Al-Barr|البر|Le Bienfaisant
+At-Tawwab|التواب|Celui qui accueille le repentir
+Al-Muntaqim|المنتقم|Celui qui punit les injustes
+Al-‘Afuww|العفو|Celui qui efface les fautes
+Ar-Ra’uf|الرؤوف|Le Compatissant
+Malik-ul-Mulk|مالك الملك|Le Maître de la royauté
+Dhul-Jalali wal-Ikram|ذو الجلال والإكرام|Le Détenteur de majesté et de générosité
+Al-Muqsit|المقسط|L’Équitable
+Al-Jami’|الجامع|Celui qui rassemble
+Al-Ghani|الغني|Le Riche par Lui-même
+Al-Mughni|المغني|Celui qui enrichit
+Al-Mani’|المانع|Celui qui empêche
+Ad-Darr|الضار|Celui qui fait éprouver ce qui nuit
+An-Nafi’|النافع|Celui qui fait du bien
+An-Nur|النور|La Lumière
+Al-Hadi|الهادي|Le Guide
+Al-Badi’|البديع|Le Créateur sans modèle
+Al-Baqi|الباقي|Celui qui demeure
+Al-Warith|الوارث|L’Héritier
+Ar-Rashid|الرشيد|Celui qui guide vers le droit chemin
+As-Sabur|الصبور|Le Patient`.split("\n").map(l=>l.split("|"));
+NOMS.forEach((x,i)=>{D["n"+i]=[i?"يا "+x[1].replace(/^ال(?=.)/,"").replace(/^ذو/,"ذا"):"يا "+x[1],"Ya "+x[0].replace(/^(Ash|Adh|Ad|As|At|An|Ar|Az|Al)-/,""),x[2]]});
+
 let S={steps:PR[0].s,i:0,c:0,total:0,day:new Date().toDateString(),snd:true,vib:true};
 try{const r=JSON.parse(localStorage.getItem("chapelet")||"null");if(r&&r.steps){S=r;if(S.day!==new Date().toDateString()){S.total=0;S.day=new Date().toDateString()}}}catch(e){}
 function save(){try{localStorage.setItem("chapelet",JSON.stringify(S))}catch(e){}}
@@ -188,7 +299,7 @@ const T=[
 {n:"Perle",bg:[40,170,110],g:"#8dffc8",b:["#ffffff","#b6c4c8"],m:"#8dffc8"},
 {n:"Argent",bg:[50,110,230],g:"#9ccbff",b:["#f4f8ff","#6c84a2"],m:"#9ccbff"},
 {n:"Lumière",bg:[255,214,120],g:"#fff2b0",b:["#fffbe0","#e0a82e"],m:"#ffffff"}];
-function theme(){const k=S.steps[S.i][0];return T[(S.steps.length>1?S.i:K.indexOf(k))%4]}
+function theme(){const k=S.steps[S.i][0];return T[(S.steps.length>1?S.i:Math.max(0,K.indexOf(k)))%4]}
 const cv=$("cv"),ctx=cv.getContext("2d");
 let W,H,sx,sy,sw,sh,sc,dpr,col=[217,164,65],cur=S.c,pulse=0,burst=null,sparks=[];
 const bok=Array.from({length:14},()=>({x:Math.random(),y:Math.random(),r:30+Math.random()*70,a:.05+Math.random()*.12,v:(Math.random()-.5)*.00005}));
@@ -302,7 +413,7 @@ function buzz(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}
 function spark(m){const R=pt(TR);for(let i=0;i<m;i++){const a=Math.random()*6.28,v=1+Math.random()*2.5;sparks.push({x:R[0],y:R[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1})}}
 let lock=false;
 function count(){
- if(lock||document.querySelector("#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#home.on"))return;
+ if(lock||document.querySelector("#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#nom.on,#home.on"))return;
  if(!started){started=1;wl()}const n=S.steps[S.i][1];S.c++;S.total++;hist(1);pulse=1;spark(8);
  const b=$("c");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");$("hint").textContent="";
  if(S.c>=n){render();save();lock=true;
@@ -322,7 +433,7 @@ $("snd").onclick=()=>{S.snd=!S.snd;lab();save()};$("vib").onclick=()=>{S.vib=!S.
 ["undo","reset","snd","vib","menu"].forEach(id=>$(id).addEventListener("pointerdown",e=>e.stopPropagation()));
 lab();
 let tg=33;
-function pick(s){S.steps=s;S.i=0;S.c=0;lock=false;$("sheet").classList.remove("on");render(true);save()}
+function pick(s){S.steps=s;S.i=0;S.c=0;lock=false;$("sheet").classList.remove("on");$("nom").classList.remove("on");$("home").classList.remove("on");render(true);save()}
 PR.forEach(p=>{const b=document.createElement("button");b.className="opt";b.innerHTML=p.name+"<small>"+p.desc+"</small>";b.onclick=()=>pick(p.s);$("progs").appendChild(b)});
 [33,99,100,1000].forEach(n=>{const b=document.createElement("button");b.className="chip"+(n===tg?" on":"");b.textContent=n;b.onclick=()=>{tg=n;[...$("targets").children].forEach(x=>x.classList.toggle("on",x===b))};$("targets").appendChild(b)});
 K.forEach(k=>{const b=document.createElement("button");b.className="opt";b.innerHTML=D[k][1]+"<small>"+D[k][2]+"</small>";b.onclick=()=>pick([[k,tg]]);$("singles").appendChild(b)});
@@ -432,8 +543,29 @@ const REM=[
 ["Petit poème","Respire, dis son nom, et sois en paix :\nle cœur se repose dans le rappel.","Rappel"]];
 const remAt=(d,k)=>REM[(d*5+k+new Date().getDate())%REM.length];
 const remStr=k=>{const i=Math.max(0,PN.findIndex(p=>p[0]===k)),r=remAt(0,i);return r[0]+" : "+r[1]+" ("+r[2]+")"};
-const DUA="أَسْتَغْفِرُ ٱللَّٰهَ، أَسْتَغْفِرُ ٱللَّٰهَ، أَسْتَغْفِرُ ٱللَّٰهَ. ٱللَّٰهُمَّ أَنتَ ٱلسَّلَامُ وَمِنكَ ٱلسَّلَامُ، تَبَارَكْتَ يَا ذَا ٱلْجَلَالِ وَٱلْإِكْرَامِ. رَبَّنَا آتِنَا فِي ٱلدُّنْيَا حَسَنَةً وَفِي ٱلْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ. آمِين";
-function dua(){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(DUA);u.lang="ar-SA";u.rate=.8;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function duaTTS(){try{if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(DUA);u.lang="ar-SA";u.rate=.8;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const DUAYAT=[["002201",208],["003008",301]];
+const DA=new Audio();let dI=-1,dMode=0,dTry=0,qWas2=0;
+function duaEnd(){if(qWas2){qWas2=0;QA.play().catch(()=>{})}}
+function dnext(){dI++;if(dI>=DUAYAT.length){duaEnd();return}dTry=0;DA.src="https://everyayah.com/data/Alafasy_128kbps/"+DUAYAT[dI][0]+".mp3";DA.play().catch(()=>{})}
+DA.onerror=()=>{if(dMode===1){dMode=2;dI=-1;dnext();return}if(dMode===2&&dTry===0){dTry=1;DA.src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+DUAYAT[dI][1]+".mp3";DA.play().catch(()=>{});return}duaTTS();duaEnd()};
+DA.onended=()=>{if(dMode===1)duaEnd();else dnext()};
+function dua(){if(!QA.paused){QA.pause();qWas2=1}dMode=1;DA.src="dua/dua.mp3";DA.play().catch(()=>{})}
+let nt=33;
+[11,33,99,100].forEach(n=>{const b=document.createElement("button");b.className="chip"+(n===nt?" on":"");b.textContent=n;b.onclick=()=>{nt=n;[...$("ntg").children].forEach(x=>x.classList.toggle("on",x===b))};$("ntg").appendChild(b)});
+NOMS.forEach((x,i)=>{const b=document.createElement("button");b.className="opt qi";b.dataset.k=i;b.innerHTML="<span><b>"+(i?i+". ":"")+D["n"+i][1]+"</b><small>"+x[2]+"</small></span><span class=\"qa\" lang=\"ar\">"+x[1]+"</span>";b.onclick=()=>pick([["n"+i,nt]]);$("nlist").appendChild(b)});
+$("nfind").oninput=()=>{const v=nm($("nfind").value);[...$("nlist").children].forEach(b=>b.style.display=nm(b.textContent).includes(v)?"":"none")};
+$("nall").onclick=()=>pick(NOMS.slice(1).map((_,i)=>["n"+(i+1),nt]));
+$("tno").onclick=$("hno").onclick=()=>$("nom").classList.add("on");$("nclose").onclick=()=>$("nom").classList.remove("on");
+const GV=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const gn=(s,a)=>GV.slice(0,s-1).reduce((x,y)=>x+y,0)+a;
+const DUAS=[[2,201,"Rabbana atina fid-dunya hasana…"],[2,286,"Rabbana la tu’akhidhna…"],[3,8,"Rabbana la tuzigh qulubana…"],[7,23,"Rabbana zalamna anfusana…"],[14,40,"Rabbi aj‘alni muqima as-salah…"],[25,74,"Rabbana hab lana min azwajina…"]];
+let dq=0,qW2=0;
+function amin(){try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance("آمين");u.lang="ar-SA";u.rate=.7;speechSynthesis.speak(u)}}catch(e){}if(qW2){qW2=0;QA.play().catch(()=>{})}}
+function dua(){try{const d=DUAS[(new Date().getDate()+dq++)%DUAS.length],a=new Audio("https://cdn.islamic.network/quran/audio/128/ar.alafasy/"+gn(d[0],d[1])+".mp3");let tried=0;
+ if(!QA.paused){QA.pause();qW2=1}$("hint").textContent="Invocation : "+d[2];
+ a.onerror=()=>{if(!tried){tried=1;a.src="https://everyayah.com/data/Alafasy_128kbps/"+p3(d[0])+p3(d[1])+".mp3";a.play().catch(()=>{})}else{$("hint").textContent="Invocation indisponible (internet requis)";amin()}};
+ a.onended=amin;a.play().catch(()=>{})}catch(e){}}
 function dlab(){$("duatg").textContent="Invocation après la prière : "+(S.duaoff?"non":"oui");$("duatg").classList.toggle("onb",!S.duaoff)}
 $("duatg").onclick=()=>{S.duaoff=!S.duaoff;dlab();save()};$("duatest").onclick=dua;dlab();
 const CAPN=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
