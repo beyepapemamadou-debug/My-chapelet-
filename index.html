@@ -79,6 +79,13 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 .hcred{margin:auto 0 0;padding-top:18px;font-size:12px;letter-spacing:.12em;color:#f3d58a99}
 .hgrid .hwide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;font-size:18px;border-color:#f3d58a77;color:#f3d58a}
 #nlist{max-height:46dvh;overflow:auto;margin-top:8px}#nlist .qi b{display:block;font-weight:600}#nlist .qa{font-size:22px;color:#f3d58a;white-space:nowrap}
+
+/* Navigation tactile : poignée de fermeture des fenêtres */
+.sheet-grabber{width:42px;height:5px;border-radius:99px;background:#ffffff55;
+ margin:0 auto 14px;touch-action:none;cursor:grab}
+#sheet .card,#end .card,#pan .card,#sts .card,#qib .card,#qur .card,#nom .card{overscroll-behavior:contain}
+#home .hin{overscroll-behavior:contain}
+
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -99,7 +106,7 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  </div>
  <footer><button id="undo">Retirer 1</button><button id="reset">Recommencer</button><button id="snd">Son</button><button id="vib">Vibration</button></footer>
 </div>
-<div id="sheet"><div class="card">
+<div id="sheet"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div>
  <h2>Choisir un dhikr</h2>
  <div id="progs"></div>
  <h3>Un seul dhikr, avec un objectif</h3>
@@ -108,13 +115,13 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <button id="close" style="margin-top:8px;width:100%">Fermer</button>
 </div></div>
 
-<div id="end"><div class="card">
+<div id="end"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div>
  <h2 id="endt">Dhikr terminé</h2>
  <p id="endp" style="color:var(--mute)"></p>
  <button class="chip on" id="again" style="width:100%">Recommencer</button>
 </div></div>
 
-<div id="pan"><div class="card">
+<div id="pan"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div>
  <h2>Horaires de prière</h2>
  <div class="row" style="align-items:center;justify-content:space-between"><span id="ploc"></span><span class="row"><button id="pgeo" class="chip">Ma position</button><button id="pdak" class="chip">Dakar</button></span></div>
  <div class="row" style="align-items:center;margin:10px 0 2px"><select id="adsel" aria-label="Muezzin" style="flex:1"></select><button id="adtg" class="chip"></button></div><div class="row"><button id="adtest" class="chip">Écouter l’adhan</button><button id="adstop" class="chip">Arrêter</button></div>
@@ -124,11 +131,11 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Dans le navigateur, l’adhan retentit à l’heure seulement si l’app reste ouverte et si « Alertes » est activé. Avec l’APK, les alertes sonnent aussi app fermée. 15 min après l’adhan, l’app lit une vraie récitation de duas du Coran (2:201 et 3:8, voix Alafasy). Pour ta propre audio d’invocation avec « Amîn », place-la dans dua/dua.mp3. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
  <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
 </div></div>
-<div id="sts"><div class="card"><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
-<div id="qib"><div class="card" style="text-align:center"><h2>Direction de la Qibla</h2>
+<div id="sts"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
+<div id="qib"><div class="card" style="text-align:center"><div class="sheet-grabber" aria-hidden="true"></div><h2>Direction de la Qibla</h2>
 <svg viewBox="-100 -100 200 200" width="230" height="230" style="max-width:70vw"><circle r="94" fill="#0b161a" stroke="#ffffff40" stroke-width="2"/><g id="qn"><text y="-78" text-anchor="middle" fill="#fff" font-size="14" font-family="Montserrat,sans-serif">N</text></g><g id="qs"><circle cy="-64" r="8" fill="#ffd34d"/></g><g id="qa"><path d="M0 -70 L12 10 L0 2 L-12 10Z" fill="var(--g)"/><text y="-74" text-anchor="middle" font-size="18">🕋</text></g></svg>
 <p id="qtxt" style="color:var(--mute);font-size:13px"></p><div class="row" style="justify-content:center"><button id="qon" class="chip">Activer la boussole</button><button id="qgeo" class="chip">Ma position</button><button id="qclose" class="chip">Fermer</button></div></div></div>
-<div id="qur"><div class="card"><h2>Coran</h2>
+<div id="qur"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div><h2>Coran</h2>
 <input id="qrf" placeholder="Filtrer les récitants" aria-label="Filtrer"><select id="qrec" aria-label="Récitant"></select><div id="qnow">Choisis une sourate</div>
 <input type="range" id="qseek" min="0" max="100" value="0" step="0.1" aria-label="Position"><div class="row" style="justify-content:space-between;font-size:12px;color:var(--mute)"><span id="qt1">0:00</span><span id="qt2">0:00</span></div>
 <div class="row" style="justify-content:center;margin:8px 0"><button id="qprev">Précédent</button><button id="qpp">Lecture</button><button id="qnext">Suivant</button></div>
@@ -145,7 +152,7 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 <div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button><button id="hno" class="hwide">✨<span>Les 99 noms d’Allah</span></button></div>
 <p class="hcred">Created by Papi el capo</p>
 </div></div>
-<div id="nom"><div class="card"><h2>Les 99 noms d’Allah</h2>
+<div id="nom"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div><h2>Les 99 noms d’Allah</h2>
 <p id="pnote" style="margin:0 0 8px">Asma ul Husna : arabe, translittération et sens. Choisis le nombre de répétitions, puis touche un nom pour le compter.</p>
 <input id="nfind" placeholder="Rechercher un nom" aria-label="Rechercher"><div class="row" id="ntg" style="margin:6px 0"></div>
 <button id="nall" class="chip" style="width:100%">Parcours des 99 noms, un par un</button><div id="nlist"></div>
@@ -602,5 +609,47 @@ lab();try{upd()}catch(e){}uph();setInterval(()=>{try{upd()}catch(e){}uph()},1500
 render(true);size();requestAnimationFrame(draw);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+
+<script>
+/* Fermeture intuitive des fenêtres : toucher le fond ou glisser la poignée vers le bas. */
+(function(){
+  const ids=["sheet","end","pan","sts","qib","qur","nom","home"];
+  function closePanel(id){
+    const el=document.getElementById(id);
+    if(!el || !el.classList.contains("on")) return;
+    el.classList.remove("on");
+    if(id==="qib" && typeof stopGPS==="function") stopGPS();
+  }
+  ids.forEach(id=>{
+    const overlay=document.getElementById(id);
+    if(!overlay) return;
+
+    // Un toucher sur le fond (hors carte/contenu) ferme la fenêtre.
+    overlay.addEventListener("click",e=>{
+      if(e.target===overlay) closePanel(id);
+    });
+
+    // Glissement vers le bas depuis la poignée supérieure de la fenêtre.
+    const card=overlay.querySelector(".card");
+    const handle=overlay.querySelector(".sheet-grabber");
+    if(!card || !handle) return;
+    let start=null;
+    handle.addEventListener("pointerdown",e=>{
+      if(e.button!==0) return;
+      start={x:e.clientX,y:e.clientY,id:e.pointerId};
+      try{handle.setPointerCapture(e.pointerId)}catch(_){}
+      e.preventDefault();
+    });
+    handle.addEventListener("pointerup",e=>{
+      if(!start || start.id!==e.pointerId) return;
+      const dx=e.clientX-start.x,dy=e.clientY-start.y;
+      start=null;
+      if(dy>65 && Math.abs(dx)<100) closePanel(id);
+    });
+    handle.addEventListener("pointercancel",()=>{start=null});
+  });
+})();
+</script>
+
 </body>
 </html>
