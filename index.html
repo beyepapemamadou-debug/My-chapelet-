@@ -80,6 +80,10 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 .hgrid .hwide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;font-size:18px;border-color:#f3d58a77;color:#f3d58a}
 #nlist{max-height:46dvh;overflow:auto;margin-top:8px}#nlist .qi b{display:block;font-weight:600}#nlist .qa{font-size:22px;color:#f3d58a;white-space:nowrap}
 </style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -140,7 +144,6 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 <button id="hgo" class="hbig">Commencer le dhikr</button>
 <div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button><button id="hno" class="hwide">✨<span>Les 99 noms d’Allah</span></button></div>
 <p class="hcred">Created by Papi el capo</p>
-<p class="hcred">Created by Papi el capo</p>
 </div></div>
 <div id="nom"><div class="card"><h2>Les 99 noms d’Allah</h2>
 <p id="pnote" style="margin:0 0 8px">Asma ul Husna : arabe, translittération et sens. Choisis le nombre de répétitions, puis touche un nom pour le compter.</p>
@@ -172,6 +175,8 @@ const PR=[
 {name:"Dhikr du jour",desc:"15 invocations, 3 fois chacune",s:DAY.map(k=>[k,3])},
 {name:"Istighfar",desc:"Astaghfirullah, 100 fois",s:[["ast",100]]}
 ];
+
+
 
 
 
