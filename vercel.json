@@ -1,0 +1,10 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Permissions-Policy", "value": "microphone=(self), geolocation=(self), accelerometer=(self), gyroscope=(self), magnetometer=(self)" }
+      ]
+    }
+  ]
+}

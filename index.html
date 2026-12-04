@@ -40,9 +40,9 @@ button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
 #cnt small{font-size:clamp(14px,2.4dvh,20px);color:var(--mute)}
 #hint{font-size:12px;color:var(--mute);height:15px;margin-top:2px}
 footer{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:4px 12px 10px}
-#sheet,#end,#pan,#sts,#qib,#qur,#nom{position:fixed;inset:0;background:#050b0dcc;display:none;align-items:flex-end;justify-content:center;z-index:5}
+#sheet,#end,#pan,#sts,#qib,#qur,#nom,#vox{position:fixed;inset:0;background:#050b0dcc;display:none;align-items:flex-end;justify-content:center;z-index:5}
 #end{align-items:center;text-align:center}
-#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#nom.on{display:flex}
+#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#nom.on,#vox.on{display:flex}
 .card{width:100%;max-width:520px;max-height:85dvh;overflow:auto;background:#12242a;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
 #end .card{border-radius:22px;max-width:340px;margin:0 20px;padding:28px 22px}
 .card h2{margin:0 0 12px;font-size:17px}.card h3{margin:18px 0 8px;font-size:14px;color:var(--mute);font-weight:600}
@@ -79,13 +79,12 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 .hcred{margin:auto 0 0;padding-top:18px;font-size:12px;letter-spacing:.12em;color:#f3d58a99}
 .hgrid .hwide{grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;font-size:18px;border-color:#f3d58a77;color:#f3d58a}
 #nlist{max-height:46dvh;overflow:auto;margin-top:8px}#nlist .qi b{display:block;font-weight:600}#nlist .qa{font-size:22px;color:#f3d58a;white-space:nowrap}
-
-/* Navigation tactile : poignée de fermeture des fenêtres */
-.sheet-grabber{width:42px;height:5px;border-radius:99px;background:#ffffff55;
- margin:0 auto 14px;touch-action:none;cursor:grab}
-#sheet .card,#end .card,#pan .card,#sts .card,#qib .card,#qur .card,#nom .card{overscroll-behavior:contain}
-#home .hin{overscroll-behavior:contain}
-
+#vfab{position:absolute;right:12px;bottom:10px;width:52px;height:52px;border-radius:50%;z-index:3;display:flex;align-items:center;justify-content:center;font-size:22px;padding:0;border:1px solid #f3d58a88;background:radial-gradient(circle at 30% 30%,#2a2216,#0e0b07);box-shadow:0 0 18px #f3d58a44}
+#vfab.live{border-color:#ff5a3c;animation:vp 1.2s infinite}@keyframes vp{0%{box-shadow:0 0 0 0 #ff5a3caa}70%,100%{box-shadow:0 0 0 14px #ff5a3c00}}
+#vpill{display:none;align-items:center;gap:8px;margin:4px 14px 0;padding:6px 8px 6px 12px;border:1px solid #ff5a3c88;border-radius:999px;background:#2a0f0acc;font-size:12px;position:relative;z-index:3}
+#vpill #vtxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#vdot{width:9px;height:9px;border-radius:50%;background:#ff5a3c;flex:none;animation:vp2 1s infinite}@keyframes vp2{50%{opacity:.3}}
+#vmeter{width:54px;height:5px;border-radius:3px;background:#ffffff26;overflow:hidden;flex:none}#vmeter i{display:block;height:100%;width:0;background:#ff9a6c}#vstop{padding:5px 10px;font-size:12px;flex:none}
+#vox input[type=range]{width:100%;accent-color:var(--g)}
 </style>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -101,12 +100,14 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <div id="tools"><button id="tst">Stats</button><button id="tqb">Qibla</button><button id="tal">Alertes</button><button id="twl">Écran</button><button id="tqr">Coran</button><button id="tno">Noms</button></div>
  <div id="mini"><button id="mpp">Lecture</button><span id="mtxt"></span><button id="mopen">Coran</button></div>
  <div id="stage" role="button" tabindex="0" aria-label="Toucher pour compter">
+  <div id="vpill"><i id="vdot"></i><span id="vtxt"></span><div id="vmeter"><i></i></div><button id="vstop">Arrêter</button></div>
+  <button id="vfab" aria-label="Dhikr audio">🎙️</button>
   <div id="txt"><div id="ar" lang="ar"></div><p id="tr"></p><p id="fr"></p>
    <div id="cnt"><b id="c">0</b><small id="n"></small></div><div id="hint">Touchez l’écran pour compter</div></div>
  </div>
  <footer><button id="undo">Retirer 1</button><button id="reset">Recommencer</button><button id="snd">Son</button><button id="vib">Vibration</button></footer>
 </div>
-<div id="sheet"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div>
+<div id="sheet"><div class="card">
  <h2>Choisir un dhikr</h2>
  <div id="progs"></div>
  <h3>Un seul dhikr, avec un objectif</h3>
@@ -115,13 +116,13 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <button id="close" style="margin-top:8px;width:100%">Fermer</button>
 </div></div>
 
-<div id="end"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div>
+<div id="end"><div class="card">
  <h2 id="endt">Dhikr terminé</h2>
  <p id="endp" style="color:var(--mute)"></p>
  <button class="chip on" id="again" style="width:100%">Recommencer</button>
 </div></div>
 
-<div id="pan"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div>
+<div id="pan"><div class="card">
  <h2>Horaires de prière</h2>
  <div class="row" style="align-items:center;justify-content:space-between"><span id="ploc"></span><span class="row"><button id="pgeo" class="chip">Ma position</button><button id="pdak" class="chip">Dakar</button></span></div>
  <div class="row" style="align-items:center;margin:10px 0 2px"><select id="adsel" aria-label="Muezzin" style="flex:1"></select><button id="adtg" class="chip"></button></div><div class="row"><button id="adtest" class="chip">Écouter l’adhan</button><button id="adstop" class="chip">Arrêter</button></div>
@@ -131,11 +132,11 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
  <p id="pnote">Calcul : Ligue islamique mondiale (Fajr 18°, Isha 17°), Asr standard. Écart possible de quelques minutes avec le calendrier de ta mosquée. Dans le navigateur, l’adhan retentit à l’heure seulement si l’app reste ouverte et si « Alertes » est activé. Avec l’APK, les alertes sonnent aussi app fermée. 15 min après l’adhan, l’app lit une vraie récitation de duas du Coran (2:201 et 3:8, voix Alafasy). Pour ta propre audio d’invocation avec « Amîn », place-la dans dua/dua.mp3. Date hégirienne : Umm al-Qura, un jour d’écart possible selon l’observation du croissant.</p>
  <button id="pclose" style="margin-top:12px;width:100%">Fermer</button>
 </div></div>
-<div id="sts"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
-<div id="qib"><div class="card" style="text-align:center"><div class="sheet-grabber" aria-hidden="true"></div><h2>Direction de la Qibla</h2>
+<div id="sts"><div class="card"><h2>Statistiques</h2><div id="stb"></div><div id="sbars"></div><button id="sclose" style="margin-top:14px;width:100%">Fermer</button></div></div>
+<div id="qib"><div class="card" style="text-align:center"><h2>Direction de la Qibla</h2>
 <svg viewBox="-100 -100 200 200" width="230" height="230" style="max-width:70vw"><circle r="94" fill="#0b161a" stroke="#ffffff40" stroke-width="2"/><g id="qn"><text y="-78" text-anchor="middle" fill="#fff" font-size="14" font-family="Montserrat,sans-serif">N</text></g><g id="qs"><circle cy="-64" r="8" fill="#ffd34d"/></g><g id="qa"><path d="M0 -70 L12 10 L0 2 L-12 10Z" fill="var(--g)"/><text y="-74" text-anchor="middle" font-size="18">🕋</text></g></svg>
 <p id="qtxt" style="color:var(--mute);font-size:13px"></p><div class="row" style="justify-content:center"><button id="qon" class="chip">Activer la boussole</button><button id="qgeo" class="chip">Ma position</button><button id="qclose" class="chip">Fermer</button></div></div></div>
-<div id="qur"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div><h2>Coran</h2>
+<div id="qur"><div class="card"><h2>Coran</h2>
 <input id="qrf" placeholder="Filtrer les récitants" aria-label="Filtrer"><select id="qrec" aria-label="Récitant"></select><div id="qnow">Choisis une sourate</div>
 <input type="range" id="qseek" min="0" max="100" value="0" step="0.1" aria-label="Position"><div class="row" style="justify-content:space-between;font-size:12px;color:var(--mute)"><span id="qt1">0:00</span><span id="qt2">0:00</span></div>
 <div class="row" style="justify-content:center;margin:8px 0"><button id="qprev">Précédent</button><button id="qpp">Lecture</button><button id="qnext">Suivant</button></div>
@@ -149,14 +150,23 @@ select,#qfind{width:100%;font:inherit;color:var(--ink);background:#ffffff14;bord
 <div class="hcard"><div id="hd1" style="font-weight:600"></div><div id="hd2" style="color:var(--mute);font-size:13px;margin-top:2px"></div></div>
 <div class="hcard hn"><div style="text-align:left"><small>Prochaine prière</small><b id="hnx">—</b></div><div id="hcd"></div></div>
 <button id="hgo" class="hbig">Commencer le dhikr</button>
-<div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button><button id="hno" class="hwide">✨<span>Les 99 noms d’Allah</span></button></div>
+<div class="hgrid"><button id="hq">📖<span>Coran</span></button><button id="hp">🕌<span>Prières</span></button><button id="hb">🧭<span>Qibla</span></button><button id="hs">📊<span>Statistiques</span></button><button id="hvx" class="hwide">🎙️<span>Dhikr audio : compte avec ta voix</span></button><button id="hno" class="hwide">✨<span>Les 99 noms d’Allah</span></button></div>
 <p class="hcred">Created by Papi el capo</p>
 </div></div>
-<div id="nom"><div class="card"><div class="sheet-grabber" aria-hidden="true"></div><h2>Les 99 noms d’Allah</h2>
+<div id="nom"><div class="card"><h2>Les 99 noms d’Allah</h2>
 <p id="pnote" style="margin:0 0 8px">Asma ul Husna : arabe, translittération et sens. Choisis le nombre de répétitions, puis touche un nom pour le compter.</p>
 <input id="nfind" placeholder="Rechercher un nom" aria-label="Rechercher"><div class="row" id="ntg" style="margin:6px 0"></div>
 <button id="nall" class="chip" style="width:100%">Parcours des 99 noms, un par un</button><div id="nlist"></div>
 <button id="nclose" style="margin-top:10px;width:100%">Fermer</button></div></div>
+<div id="vox"><div class="card"><h2>Dhikr audio</h2>
+<p id="pnote" style="margin:0 0 10px">Parle, l’app compte à chaque fois que tu dis le dhikr en cours : <b id="vcur"></b>. Change de dhikr avec « Choisir un dhikr ».</p>
+<div class="row" id="vmodes"></div>
+<p id="pnote" style="margin:10px 0 4px">Sensibilité du mode Rythme (monte-la si rien n’est compté, baisse-la si le bruit compte trop).</p>
+<input type="range" id="vsens" min="1" max="5" value="3" aria-label="Sensibilité">
+<p id="vst" style="margin:10px 0 6px;font-weight:600"></p><div id="vguide" style="display:none;white-space:pre-line;background:#ffffff14;border-radius:12px;padding:10px;font-size:13px;margin-bottom:8px"></div>
+<button id="vgo" class="hbig" style="margin-top:6px">Commencer l’écoute</button>
+<p id="pnote">La première fois, Chrome affiche « Autoriser le micro ? » : appuie sur « Autoriser ». C’est une règle de sécurité de tous les navigateurs : aucun site ne peut l’éviter, mais l’autorisation est ensuite mémorisée. Mode Précis : Chrome envoie ta voix au service de reconnaissance de Google (internet requis) ; l’app ne l’enregistre pas. Il peut jouer de petits bips à chaque redémarrage. Mode Rythme : tout reste sur ton téléphone, mais il compte chaque répétition parlée sans vérifier les mots. Pendant l’écoute, les sons de l’app sont coupés et le Coran est mis en pause pour ne pas être compté.</p>
+<button id="vclose" style="margin-top:6px;width:100%">Fermer</button></div></div>
 <script>
 const D={
 ast:["أَسْتَغْفِرُ ٱللَّٰهَ","Astaghfirullah","Je demande pardon à Allah"],
@@ -182,6 +192,9 @@ const PR=[
 {name:"Dhikr du jour",desc:"15 invocations, 3 fois chacune",s:DAY.map(k=>[k,3])},
 {name:"Istighfar",desc:"Astaghfirullah, 100 fois",s:[["ast",100]]}
 ];
+
+
+
 
 
 
@@ -415,7 +428,7 @@ $("tqr").onclick=$("mopen").onclick=()=>$("qur").classList.add("on");$("qclose2"
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){if(AC)AC.resume();wl()}});
 fillRec();qui();loadRC();
 
-function snd(k){if(!S.snd||!getAC())return;const t=AC.currentTime,n=theme().n,P={Bois:[260,.1],Perle:[900,.28],Argent:[1350,.45],"Lumière":[1700,.55]}[n];
+function snd(k){if(!S.snd||VX.on||!getAC())return;const t=AC.currentTime,n=theme().n,P={Bois:[260,.1],Perle:[900,.28],Argent:[1350,.45],"Lumière":[1700,.55]}[n];
 const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(P[0]*1.5,t);o.frequency.exponentialRampToValueAtTime(P[0],t+.04);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+P[1]);o.connect(g);g.connect(MG);o.start(t);o.stop(t+P[1]+.05);
 const ns=AC.createBufferSource(),bp=AC.createBiquadFilter(),ng=AC.createGain();ns.buffer=NB;bp.type="bandpass";bp.frequency.value=Math.min(P[0]*3,4500);ng.gain.setValueAtTime(.7,t);ng.gain.exponentialRampToValueAtTime(.001,t+.05);ns.connect(bp);bp.connect(ng);ng.connect(MG);ns.start(t);
 if(k==="ten")pluck(587.33,t,.3,MG,1.4);
@@ -425,7 +438,7 @@ function buzz(p){if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}
 function spark(m){const R=pt(TR);for(let i=0;i<m;i++){const a=Math.random()*6.28,v=1+Math.random()*2.5;sparks.push({x:R[0],y:R[1],vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,l:1})}}
 let lock=false;
 function count(){
- if(lock||document.querySelector("#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#nom.on,#home.on"))return;
+ if(lock||document.querySelector("#sheet.on,#end.on,#pan.on,#sts.on,#qib.on,#qur.on,#nom.on,#vox.on,#home.on"))return;
  if(!started){started=1;wl()}const n=S.steps[S.i][1];S.c++;S.total++;hist(1);pulse=1;spark(8);
  const b=$("c");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");$("hint").textContent="";
  if(S.c>=n){render();save();lock=true;
@@ -604,52 +617,51 @@ function uph(){const n=new Date();
  try{const t=prayer(n,loc()),now=n.getHours()+n.getMinutes()/60+n.getSeconds()/3600;let x=PN.find(p=>t[p[0]]>now),h;
   if(x)h=t[x[0]];else{x=PN[0];h=prayer(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),loc()).fajr+24}
   const m=Math.max(0,Math.round((h-now)*60));$("hnx").textContent=x[1]+" "+hm(h);$("hcd").textContent="dans "+(m>=60?(m/60|0)+" h ":"")+m%60+" min"}catch(e){$("hnx").textContent="Ouvre « Prières »";$("hcd").textContent="Erreur : "+e.message}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const nz=t=>t.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\u0621-\u064A]/g,"");
+const mk=(p,neg)=>new RegExp(nz(p)+(neg?"(?!"+neg.map(nz).join("|")+")":""),"g");
+const PT={ast:mk("استغفر الله"),sub:mk("سبحان الله",["وبحمده","العظيم"]),ham:mk("الحمد لله"),akb:mk("الله اكبر"),lai:mk("لا اله الا الله"),bih:mk("سبحان الله وبحمده"),azi:mk("سبحان الله العظيم"),has:mk("حسبنا الله"),haw:mk("لا حول ولا قوة"),hay:mk("يا حي يا قيوم"),sal:mk("صلى الله عليه"),rab:mk("رب اني لما"),kha:mk("اللهم اني اسالك حسن"),jan:mk("اللهم اني اسالك الجنة"),naa:mk("اللهم اجرني")};
+const LT={ast:/astaghfiru?llah/g,sub:/subhan(a|aa)?llah/g,ham:/alhamdu?lil+ah/g,akb:/allahu?akbar/g,lai:/lailahaillallah|laillahaillallah/g};
+function pat(k){if(PT[k])return PT[k];if(/^n\d+$/.test(k)){const i=+k.slice(1),c=nz(NOMS[i][1]).replace(/^ال(?=.)/,"");return PT[k]=new RegExp(c.length>=4?c:"(?:يا|ال)"+c,"g")}return null}
+function cntm(t){const k=S.steps[S.i][0],a=pat(k),n1=a?(nz(t).match(a)||[]).length:0,l=LT[k],n2=l?(t.toLowerCase().replace(/[^a-z]/g,"").match(l)||[]).length:0;return Math.max(n1,n2)}
+const VX={on:false,mode:null,rec:null,stream:null,timer:0,counted:{},tot:0};
+const vmsg=x=>{$("vtxt").textContent=x};
+function vlab(){$("vfab").classList.toggle("live",VX.on);$("vfab").setAttribute("aria-label",VX.on?"Arrêter le dhikr audio":"Dhikr audio");[...$("vmodes").children].forEach(b=>b.classList.toggle("on",b.dataset.m===(S.vmode||(SR?"rec":"rhythm"))))}
+function vStop(msg){VX.on=false;clearInterval(VX.timer);try{if(VX.rec){VX.rec.onend=null;VX.rec.stop()}}catch(e){}VX.rec=null;try{if(VX.stream)VX.stream.getTracks().forEach(t=>t.stop())}catch(e){}VX.stream=null;$("vpill").style.display="none";size();vlab();if(msg)$("hint").textContent=msg}
+function vHit(){VX.tot++;count()}
+function startRec(){if(!SR){vStop("Reconnaissance vocale indisponible ici : utilise le mode Rythme");return}
+ const r=new SR();VX.rec=r;r.lang="ar-SA";r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+ r.onresult=e=>{let h="";for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;h=t;const m=cntm(t),c=VX.counted[i]||0;if(m>c){VX.counted[i]=m;for(let j=0;j<m-c;j++)vHit()}}if(h)vmsg("entendu : "+h)};
+ r.onerror=e=>{if(e.error==="not-allowed"||e.error==="service-not-allowed"){vStop();vGuide()}else if(e.error==="network")vStop("Internet requis pour la reconnaissance : essaie le mode Rythme");else if(e.error==="audio-capture")vStop("Aucun micro détecté")};
+ r.onend=()=>{VX.counted={};if(VX.on&&VX.mode==="rec")setTimeout(()=>{try{r.start()}catch(e){}},250)};
+ vmsg("Écoute… dis ton dhikr");try{r.start()}catch(e){vStop("Impossible de démarrer l’écoute")}}
+let nf=.01,vc=0,sf=0,sp=false,dur=0,an=null,vb=null;
+function tickR(){if(!an)return;an.getFloatTimeDomainData(vb);let s=0;for(let i=0;i<vb.length;i++)s+=vb[i]*vb[i];const rms=Math.sqrt(s/vb.length),mult=[4,3.2,2.6,2.1,1.7][(S.vs||3)-1],thr=Math.max(nf*mult,.012);
+ $("vmeter").firstChild.style.width=Math.min(100,rms/thr*50)+"%";
+ if(rms>thr){vc++;sf=0;if(!sp&&vc>=3){sp=true;dur=vc}else if(sp)dur++}
+ else if(!sp){vc=0;nf=Math.max(.003,nf*.97+rms*.03)}else{sf++;if(sf>=9){if(dur>=6)vHit();sp=false;vc=0;sf=0;dur=0}}}
+async function startRhythm(){try{const A=getAC();if(!A)throw 0;VX.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+ if(!VX.on){VX.stream.getTracks().forEach(t=>t.stop());return}
+ const src=A.createMediaStreamSource(VX.stream);an=A.createAnalyser();an.fftSize=1024;src.connect(an);vb=new Float32Array(an.fftSize);nf=.01;vc=sf=dur=0;sp=false;VX.timer=setInterval(tickR,50);vmsg("Écoute… dis ton dhikr")}
+ catch(e){vStop();vGuide()}}
+const GM="Le micro est bloqué. Pour le débloquer (une seule fois) :\n1. Touche le cadenas (ou l’icône ⋮) à côté de l’adresse du site.\n2. Autorisations (ou Paramètres du site) > Micro > Autoriser.\n3. Reviens ici et touche « Réessayer ».\nApp installée : maintiens l’icône de l’app > Infos de l’app > Autorisations > Micro > Autoriser.";
+const GF="Le micro est bloqué dans cet aperçu intégré à claude.ai. Ouvre l’app depuis sa vraie adresse (Vercel) ou installée sur le téléphone : le micro y marche avec une simple autorisation.";
+function vGuide(k){$("vguide").style.display="block";$("vguide").textContent=k==="frame"?GF:GM;$("vgo").textContent="Réessayer";$("vox").classList.add("on")}
+async function micOK(){if(window.self!==window.top){vGuide("frame");return false}try{const t=await navigator.mediaDevices.getUserMedia({audio:true});t.getTracks().forEach(x=>x.stop());return true}catch(e){vGuide();return false}}
+function vperm(){$("vst").textContent="";$("vguide").style.display="none";$("vgo").textContent="Commencer l’écoute";try{if(window.self!==window.top){$("vst").textContent="Aperçu intégré : micro bloqué";vGuide("frame");return}navigator.permissions.query({name:"microphone"}).then(p=>{const f=()=>{$("vst").textContent=p.state==="granted"?"Micro : autorisé ✓":p.state==="denied"?"Micro : bloqué":"Micro : Chrome va demander l’autorisation, appuie sur « Autoriser »";if(p.state==="denied")vGuide()};f();p.onchange=f}).catch(()=>{})}catch(e){}}
+async function vStart(mode){if(VX.on)return;if(!(await micOK()))return;try{QA.pause();AU.pause()}catch(e){}VX.on=true;VX.mode=mode;VX.counted={};S.vmode=mode;save();$("vmeter").style.display=mode==="rhythm"?"block":"none";$("vmeter").firstChild.style.width="0";$("vpill").style.display="flex";size();wl();vlab();mode==="rec"?startRec():startRhythm()}
+function openVox(){const d=D[S.steps[S.i][0]];$("vcur").textContent=d[1]+" · "+d[0];$("vsens").value=S.vs||3;vlab();$("vox").classList.add("on");vperm()}
+[["rec","Précis : reconnaît le mot (internet)"],["rhythm","Rythme : compte chaque répétition (hors ligne)"]].forEach(([m,l])=>{const b=document.createElement("button");b.className="chip";b.dataset.m=m;b.textContent=l;b.onclick=()=>{S.vmode=m;save();vlab()};$("vmodes").appendChild(b)});
+$("vsens").oninput=()=>{S.vs=+$("vsens").value;save()};
+$("vgo").onclick=()=>{$("vox").classList.remove("on");const m=S.vmode||(SR?"rec":"rhythm");vStart(m==="rec"&&!SR?"rhythm":m)};
+$("vclose").onclick=()=>$("vox").classList.remove("on");$("vstop").onclick=()=>vStop();
+$("vfab").onclick=()=>VX.on?vStop():openVox();$("hvx").onclick=()=>{$("home").classList.remove("on");openVox()};
+["vfab","vpill"].forEach(id=>$(id).addEventListener("pointerdown",e=>e.stopPropagation()));
+vlab();
 lab();try{upd()}catch(e){}uph();setInterval(()=>{try{upd()}catch(e){}uph()},15000);if(CAPN&&S.al)nativeSchedule();
 
 render(true);size();requestAnimationFrame(draw);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
-
-<script>
-/* Fermeture intuitive des fenêtres : toucher le fond ou glisser la poignée vers le bas. */
-(function(){
-  const ids=["sheet","end","pan","sts","qib","qur","nom","home"];
-  function closePanel(id){
-    const el=document.getElementById(id);
-    if(!el || !el.classList.contains("on")) return;
-    el.classList.remove("on");
-    if(id==="qib" && typeof stopGPS==="function") stopGPS();
-  }
-  ids.forEach(id=>{
-    const overlay=document.getElementById(id);
-    if(!overlay) return;
-
-    // Un toucher sur le fond (hors carte/contenu) ferme la fenêtre.
-    overlay.addEventListener("click",e=>{
-      if(e.target===overlay) closePanel(id);
-    });
-
-    // Glissement vers le bas depuis la poignée supérieure de la fenêtre.
-    const card=overlay.querySelector(".card");
-    const handle=overlay.querySelector(".sheet-grabber");
-    if(!card || !handle) return;
-    let start=null;
-    handle.addEventListener("pointerdown",e=>{
-      if(e.button!==0) return;
-      start={x:e.clientX,y:e.clientY,id:e.pointerId};
-      try{handle.setPointerCapture(e.pointerId)}catch(_){}
-      e.preventDefault();
-    });
-    handle.addEventListener("pointerup",e=>{
-      if(!start || start.id!==e.pointerId) return;
-      const dx=e.clientX-start.x,dy=e.clientY-start.y;
-      start=null;
-      if(dy>65 && Math.abs(dx)<100) closePanel(id);
-    });
-    handle.addEventListener("pointercancel",()=>{start=null});
-  });
-})();
-</script>
-
 </body>
 </html>
